@@ -94,9 +94,9 @@ async function install(options) {
 
 module.exports = { BINARIES, install, settings, untar };
 
-/* c8 ignore start -- the CLI entry point is run by the checks, not by a unit test */
 if (require.main === module) {
-  install().then(
+  const dir = process.argv[2];
+  install(dir ? { dir } : undefined).then(
     (have) =>
       console.log(
         "tools: " + have.map((file) => path.basename(file)).join(", "),
@@ -107,4 +107,3 @@ if (require.main === module) {
     },
   );
 }
-/* c8 ignore stop */

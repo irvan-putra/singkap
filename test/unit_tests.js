@@ -6,18 +6,20 @@ const assert = require("assert");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const { spawnSync } = require("node:child_process");
 const { test: t } = require("node:test");
 
-const jar = require("./jar.js");
-const catalogue = require("./catalogue.js");
-const generate = require("./generate.js");
-const drift = require("./check_drift.js");
-const fetchJar = require("./fetch_jar.js");
-const buildSite = require("./build_site.js");
-const links = require("./check_links.js");
-const sources = require("./check_sources.js");
-const bootstrap = require("./bootstrap.js");
-const groups = require("./run_group.js");
+const jar = require("../tools/jar.js");
+const catalogue = require("../tools/catalogue.js");
+const generate = require("../tools/generate.js");
+const drift = require("../tools/check_drift.js");
+const fetchJar = require("../tools/fetch_jar.js");
+const buildSite = require("../tools/build_site.js");
+const links = require("../tools/check_links.js");
+const sources = require("../tools/check_sources.js");
+const bootstrap = require("../tools/bootstrap.js");
+const http = require("../tools/http.js");
+const groups = require("../tools/run_group.js");
 const app = require("../site/app.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -786,6 +788,147 @@ t("untar unpacks one member of a real archive", () => {
     "hello",
   );
   assert.strictEqual(fs.existsSync(path.join(dir, ".download.tar.gz")), false);
+});
+
+// --- tools/http.js: the one network function ---
+/** A stand-in for node:https that answers whatever the test says. @param {any} answer */
+function transport(answer) {
+  return {
+    get(
+      /** @type {string} */ url,
+      /** @type {any} */ _options,
+      /** @type {any} */ handler,
+    ) {
+      const handlers = {};
+      const request = {
+        on(/** @type {string} */ kind, /** @type {any} */ fn) {
+          handlers[kind] = fn;
+          return request;
+        },
+      };
+      handler(answer(url, handlers));
+      return request;
+    },
+  };
+}
+/** @param {Buffer | string} body @param {number} status @param {string} [location] */
+function response(body, status, location) {
+  /** @type {any} */
+  const res = { statusCode: status, headers: { location }, on: null };
+  res.on = (/** @type {string} */ kind, /** @type {any} */ fn) => {
+    if (kind === "data") fn(Buffer.from(body));
+    if (kind === "end") fn();
+    return res;
+  };
+  return res;
+}
+t("get returns the body", async () => {
+  const body = await http.get(
+    "https://example.com/a",
+    transport(() => response("hello", 200)),
+  );
+  assert.strictEqual(body.toString("utf8"), "hello");
+});
+t("get follows a redirect", async () => {
+  const seen = [];
+  const body = await http.get(
+    "https://example.com/a",
+    transport((/** @type {string} */ url) => {
+      seen.push(url);
+      return url.endsWith("/a")
+        ? response("", 302, "/b")
+        : response("moved", 200);
+    }),
+  );
+  assert.deepStrictEqual(seen, [
+    "https://example.com/a",
+    "https://example.com/b",
+  ]);
+  assert.strictEqual(body.toString("utf8"), "moved");
+});
+t("get refuses a status that is not a success", async () => {
+  await assert.rejects(
+    http.get(
+      "https://example.com/a",
+      transport(() => response("", 500)),
+    ),
+    /answered 500/,
+  );
+});
+t("get passes a connection error on", async () => {
+  const failing = {
+    get() {
+      const request = {
+        on(/** @type {string} */ kind, /** @type {any} */ fn) {
+          if (kind === "error") fn(new Error("connection refused"));
+          return request;
+        },
+      };
+      return request;
+    },
+  };
+  await assert.rejects(
+    http.get("https://example.com/a", failing),
+    /connection refused/,
+  );
+});
+t("get uses the real transport when none is given", async () => {
+  await assert.rejects(http.get("https://127.0.0.1:1/nothing"));
+});
+
+// --- the tools as commands: the entry point each check runs ---
+t("every tool runs as a command and says what it found", () => {
+  const quiet = [
+    ["check_drift.js", [], /drift: the page and the data match the jar/],
+    ["check_links.js", [], /links: every local link and fragment resolves/],
+    ["check_sources.js", [], /sources: every entry has its four parts/],
+    ["generate.js", [], /wrote data/],
+    ["build_site.js", [], /published index.html/],
+  ];
+  for (const [tool, args, said] of quiet) {
+    const run = spawnSync(
+      "node",
+      [path.join(__dirname, "..", "tools", tool), ...args],
+      { encoding: "utf8" },
+    );
+    assert.strictEqual(run.status, 0, tool + ": " + run.stderr);
+    assert.match(run.stdout, said);
+  }
+});
+t("the tools refuse what they cannot do, and say why", () => {
+  const fetch = spawnSync(
+    "node",
+    [path.join(__dirname, "..", "tools", "fetch_jar.js")],
+    { encoding: "utf8" },
+  );
+  assert.strictEqual(fetch.status, 2);
+  assert.match(fetch.stderr, /usage: node tools\/fetch_jar.js/);
+
+  const badVersion = spawnSync(
+    "node",
+    [path.join(__dirname, "..", "tools", "fetch_jar.js"), "latest"],
+    { encoding: "utf8" },
+  );
+  assert.strictEqual(badVersion.status, 1);
+  assert.match(badVersion.stderr, /not a version/);
+
+  const group = spawnSync(
+    "node",
+    [path.join(__dirname, "..", "tools", "run_group.js"), "nope"],
+    { encoding: "utf8" },
+  );
+  assert.notStrictEqual(group.status, 0);
+  assert.match(group.stderr, /no group named nope/);
+});
+t("bootstrap installs into the directory it is given", () => {
+  const dir = temp({ gitleaks: "already here", actionlint: "already here" });
+  const run = spawnSync(
+    "node",
+    [path.join(__dirname, "..", "tools", "bootstrap.js"), dir],
+    { encoding: "utf8" },
+  );
+  assert.strictEqual(run.status, 0, run.stderr);
+  assert.match(run.stdout, /already here/);
 });
 
 // --- tools/run_group.js: the check list ---

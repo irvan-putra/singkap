@@ -132,7 +132,6 @@ module.exports = {
   markdownLinks,
 };
 
-/* c8 ignore start -- the CLI entry point is run by `npm run links`, not by a unit test */
 if (require.main === module) {
   const found = check(ROOT);
   if (found.length === 0)
@@ -143,4 +142,3 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-/* c8 ignore stop */

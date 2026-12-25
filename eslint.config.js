@@ -23,7 +23,7 @@ module.exports = [
     rules: { ...js.configs.recommended.rules, ...failuresSurface },
   },
   {
-    files: ["tools/**/*.js", "eslint.config.js"],
+    files: ["tools/**/*.js", "test/**/*.js", "eslint.config.js"],
     languageOptions: {
       sourceType: "commonjs",
       ecmaVersion: 2022,

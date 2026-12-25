@@ -45,7 +45,6 @@ function main(name, opts) {
   const o = Object.assign(
     {
       cfg: config(),
-      /* c8 ignore next 6 -- the default runner shells out to npm; the tests inject one */
       run: (/** @type {string} */ step) => {
         const done = spawnSync("npm", ["run", step], {
           stdio: "inherit",
@@ -67,5 +66,4 @@ function main(name, opts) {
 
 module.exports = { CONFIG, config, main, stepsFor };
 
-/* c8 ignore next 1 -- the CLI entry point is run by npm, not by a unit test */
 if (require.main === module) process.exitCode = main(process.argv[2] || "all");

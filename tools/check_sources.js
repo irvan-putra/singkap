@@ -111,7 +111,6 @@ function checkRepo(root) {
 
 module.exports = { FILE, canonical, check, checkRepo };
 
-/* c8 ignore start -- the CLI entry point is run by `npm run sources`, not by a unit test */
 if (require.main === module) {
   const found = checkRepo(path.join(__dirname, ".."));
   if (found.length === 0)
@@ -122,4 +121,3 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-/* c8 ignore stop */

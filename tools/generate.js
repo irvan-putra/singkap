@@ -305,10 +305,8 @@ module.exports = {
   write,
 };
 
-/* c8 ignore start -- the CLI entry point is run by `npm run generate`, not by a unit test */
 if (require.main === module) {
   const root = path.join(__dirname, "..");
   write(root);
   for (const file of build(root).keys()) console.log("wrote " + file);
 }
-/* c8 ignore stop */

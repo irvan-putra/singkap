@@ -8,18 +8,22 @@
 const https = require("node:https");
 
 /**
+ * One GET, following redirects. The transport is a parameter so a test can stand in for the
+ * network; nothing else in the repository knows about https.
  * @param {string} url
+ * @param {typeof https} [transport]
  * @returns {Promise<Buffer>}
  */
-/* c8 ignore start -- the real transport. The tests inject a fake, and the checks exercise
-   this path against the pinned release. */
-function get(url) {
+function get(url, transport) {
+  const client = transport || https;
   return new Promise((resolve, reject) => {
-    https
+    client
       .get(url, { headers: { "user-agent": "singkap" } }, (res) => {
         const code = Number(res.statusCode);
         if (code >= 300 && code < 400 && res.headers.location)
-          return resolve(get(new URL(res.headers.location, url).href));
+          return resolve(
+            get(new URL(res.headers.location, url).href, transport),
+          );
         if (code !== 200) return reject(new Error(url + " answered " + code));
         /** @type {Buffer[]} */
         const chunks = [];
@@ -29,6 +33,5 @@ function get(url) {
       .on("error", reject);
   });
 }
-/* c8 ignore stop */
 
 module.exports = { get };

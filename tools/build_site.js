@@ -33,10 +33,8 @@ function copy(from, to) {
 
 module.exports = { copy };
 
-/* c8 ignore start -- the CLI entry point is run by `npm run build`, not by a unit test */
 if (require.main === module) {
   const root = path.join(__dirname, "..");
   const copied = copy(path.join(root, "site"), path.join(root, "_site"));
   for (const file of copied) console.log("published " + file);
 }
-/* c8 ignore stop */
