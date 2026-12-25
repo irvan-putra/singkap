@@ -941,8 +941,8 @@ t(
 t("fetch_jar and bootstrap return a code rather than exiting", async () => {
   const quiet = console.log;
   const loud = console.error;
-  console.log = () => {};
-  console.error = () => {};
+  console.log = () => "quiet";
+  console.error = () => "quiet";
   try {
     assert.strictEqual(await fetchJar.main([]), 2);
     assert.strictEqual(await fetchJar.main(["latest"]), 1);
