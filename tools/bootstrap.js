@@ -47,6 +47,12 @@ function untar(archive, dir, member) {
  * @param {{dir?: string, get?: (url: string) => Promise<Buffer>, untar?: (archive: Buffer, dir: string, member: string) => void, say?: (line: string) => void, binaries?: typeof BINARIES}} [options]
  * @returns {Promise<string[]>} the binaries that are now in place
  */
+/**
+ * The options, with every default filled: the directory the binaries live in, the real
+ * transport, the real unpacker, a logger, and the pinned list.
+ * @param {{dir?: string, get?: (url: string) => Promise<Buffer>, untar?: (archive: Buffer, dir: string, member: string) => void, say?: (line: string) => void, binaries?: typeof BINARIES}} [options]
+ * @returns {{dir: string, download: (url: string) => Promise<Buffer>, unpack: (archive: Buffer, dir: string, member: string) => void, say: (line: string) => void, binaries: typeof BINARIES}}
+ */
 function settings(options) {
   const opts = options || {};
   return {

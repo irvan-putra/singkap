@@ -17,16 +17,21 @@ const { get } = require("./http.js");
 const JARS = path.join(__dirname, "..", "data", "jars");
 
 /**
- * Downloads one version, checks its published sha1, writes it, and returns the path.
- * @param {string} version
+ * The options, with every default filled.
  * @param {{get?: (url: string) => Promise<Buffer>, dir?: string}} [options]
- * @returns {Promise<{file: string, sha256: string, bytes: number}>}
+ * @returns {{download: (url: string) => Promise<Buffer>, dir: string}}
  */
 function settings(options) {
   const opts = options || {};
   return { download: opts.get || get, dir: opts.dir || JARS };
 }
 
+/**
+ * Downloads one version, checks its published sha1, writes it, and returns the path.
+ * @param {string} version
+ * @param {{get?: (url: string) => Promise<Buffer>, dir?: string}} [options]
+ * @returns {Promise<{file: string, sha256: string, bytes: number}>}
+ */
 async function fetchVersion(version, options) {
   const { download, dir } = settings(options);
   if (!/^\d+\.\d+\.\d+$/.test(version))
