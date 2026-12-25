@@ -139,7 +139,8 @@ t("the page says what the flag decides and names the camera case", () => {
   assert.ok(html.includes("607 shadows among 1,560 classes"));
   assert.ok(html.includes("android.hardware.camera2.impl.CameraDeviceImpl"));
   assert.ok(html.includes("AGPL-3.0"));
-  assert.ok(html.includes("facts about Robolectric's own classes"));
+  assert.ok(html.includes("facts about Robolectric&#39;s own classes") || html.includes("facts about Robolectric's own classes"));
+  assert.ok(html.includes("Feist v Rural Telephone"));
   assert.strictEqual(html.includes("<nav class=\"versions\""), false);
 });
 t("build writes the data file and the newest page", () => {

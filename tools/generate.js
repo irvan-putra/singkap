@@ -224,15 +224,18 @@ ${data.shadows.map(rows).join("\n")}
 </main>
 <footer>
 <h2>Where this comes from</h2>
-<p>Generated from <a href="${MAVEN}/${esc(data.version)}/${esc(data.jarFile)}">${esc(data.jarFile)}</a>
-(Maven Central, ${count(data.jarBytes)} bytes, sha256 <code>${esc(data.jarSha256)}</code>) by
+<p>Generated from <a href="${MAVEN}/${esc(data.version)}/${esc(data.jarFile)}">${esc(data.jarFile)}</a>,
+Robolectric's own work under the MIT licence (Maven Central, ${count(data.jarBytes)} bytes, sha256
+<code>${esc(data.jarSha256)}</code>) by
 <code>npm run generate</code>. Nothing here is typed by hand, and <code>npm run check</code>
 fails if this page and the jar disagree.</p>
 <h2>Licence</h2>
 <p>The generator is <a href="https://github.com/irvan-putra/singkap/blob/main/LICENSE">AGPL-3.0</a>.
-The catalogue is not our code: it is facts about Robolectric's own classes, published by
-<a href="https://robolectric.org/">Robolectric</a> under the MIT licence, and you can reuse the
-data without inheriting anything from this repository.</p>
+The catalogue's data is facts about Robolectric's own classes. <i>Feist v Rural Telephone</i> (1991)
+holds that facts are not copyrightable, and a compilation is protected only through the originality
+of its selection and arrangement, which a complete list of class names does not have. The AGPL-3.0
+licence covers the generator, not the data, so a reader can reuse the catalogue without inheriting
+anything.</p>
 <h2>How honest this is</h2>
 <p>Built with AI assistance at Irvan Putra's direction, and he has not reviewed everything here.
 See <a href="https://github.com/irvan-putra/singkap/blob/main/AI-DECLARATION.md">AI-DECLARATION.md</a>.</p>

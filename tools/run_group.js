@@ -40,8 +40,11 @@ function main(name, opts) {
   const o = Object.assign(
     {
       cfg: config(),
-      run: (/** @type {string} */ step) =>
-        spawnSync("npm", ["run", step], { stdio: "inherit" }).status || 1,
+      run: (/** @type {string} */ step) => {
+        const done = spawnSync("npm", ["run", step], { stdio: "inherit" }).status;
+        // `status || 1` was the bug that made every passing step read as a failure: 0 is falsy.
+        return done === null ? 1 : done;
+      },
     },
     opts,
   );
