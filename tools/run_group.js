@@ -41,7 +41,7 @@ function main(name, opts) {
     {
       cfg: config(),
       run: (/** @type {string} */ step) =>
-        spawnSync("npm", ["run", "--silent", step], { stdio: "inherit" }).status || 1,
+        spawnSync("npm", ["run", step], { stdio: "inherit" }).status || 1,
     },
     opts,
   );

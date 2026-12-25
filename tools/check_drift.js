@@ -8,7 +8,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { build, dataName } = require("./generate.js");
+const { build } = require("./generate.js");
 
 /**
  * Files this build owns that are on disk but no longer generated: a removed version's page

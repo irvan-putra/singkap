@@ -12,7 +12,6 @@ const path = require("node:path");
 const { readZip } = require("./jar.js");
 const { catalogue } = require("./catalogue.js");
 
-const ROOT = path.join(__dirname, "..");
 const JARS = path.join("data", "jars");
 const ARTIFACT = "org.robolectric:shadows-framework";
 const MAVEN = "https://repo1.maven.org/maven2/org/robolectric/shadows-framework";
@@ -147,7 +146,6 @@ function rows(shadow) {
  * @param {string[]} versions every version this build knows, newest first
  */
 function page(data, versions) {
-  const newest = versions[0];
   const hidden = data.hiddenCount;
   const inSdk = data.targetCount - hidden;
   const example = data.shadows.find(
