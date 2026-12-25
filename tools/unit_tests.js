@@ -279,9 +279,9 @@ t("check reports every way an entry can be unreadable", () => {
   assert.ok(found[0].why.includes("no date"));
   assert.ok(found[1].why.includes("not a month"));
   assert.ok(found[2].why.includes("no link"));
-  assert.ok(found[4].why.includes("the same link as line 4"));
-  assert.ok(found[5].why.includes("no \"Used in"));
-  assert.ok(found[6].why.includes("not here"));
+  assert.ok(found[3].why.includes("the same link as line 4"));
+  assert.ok(found[4].why.includes("no \"Used in"));
+  assert.ok(found[5].why.includes("not here"));
 });
 t("check skips a fenced example and prose", () =>
   assert.deepStrictEqual(sources.check("```\n- not an entry\n```\nProse.\n- 26 December 2026: <https://a.example> - Fine. Not used in this repo.\n", () => true), []));
