@@ -16,7 +16,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
+          fetch-depth: 0
       - name: The local rules
+        env:
+          # The commits this run is about: the pushed range on a push, the pull request's own
+          # head on a pull request.
+          CHECKS_BASE: ${{ github.event.before }}
+          CHECKS_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -eu
           . ci/git-identity.sh
