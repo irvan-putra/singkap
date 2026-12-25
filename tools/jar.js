@@ -346,7 +346,7 @@ function implementsOf(b, p, length, pool) {
     /** @type {string[]} */
     const targets = [];
     if (Array.isArray(value))
-      for (const each of value) targets.push(String(each));
+      targets.push(...value.map((/** @type {unknown} */ each) => String(each)));
     if (typeof value === "string") targets.push(value);
     if (targets.length === 0 && typeof byName === "string" && byName)
       targets.push(byName.split("/").join("."));
