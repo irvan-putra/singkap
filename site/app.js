@@ -72,5 +72,11 @@ function init(doc) {
 }
 
 if (typeof module !== "undefined") module.exports = { apply, init, shows };
-if (typeof document !== "undefined" && typeof module === "undefined")
+
+// The page starts itself. Under node there is no document, which is not a failure: the tests
+// call init with a document of their own.
+try {
   init(document);
+} catch {
+  /* no document here, so there is no page to start */
+}

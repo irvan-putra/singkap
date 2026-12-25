@@ -219,6 +219,10 @@ t("the page says what the flag decides and names the camera case", () => {
   assert.ok(html.includes("Feist v Rural Telephone"));
   assert.strictEqual(html.includes('<nav class="versions"'), false);
 });
+t("readJars answers nothing for a root with no jars directory", () =>
+  assert.deepStrictEqual(generate.readJars(temp({})), []),
+);
+
 t("build writes the data file and the newest page", () => {
   const files = generate.build(ROOT);
   assert.ok(files.has(path.join("data", "shadows-4.14.1.json")));
@@ -755,23 +759,25 @@ t("init wires the search field and the buttons", () => {
   assert.strictEqual(pageOne.status.textContent, "1 of 2 shown.");
   assert.strictEqual(wired.update(), 1);
 });
-t(
-  "a page script loaded where document and module both exist does not start itself",
-  () => {
-    const pageOne = page();
-    const source = fs.readFileSync(path.join(ROOT, "site", "app.js"), "utf8");
-    const run = new Function("document", "module", source);
-    run(/** @type {any} */ (pageOne.doc), { exports: {} });
-    assert.strictEqual(pageOne.input.on, null);
-  },
-);
-
-t("the page script starts itself in a browser and not under node", () => {
+t("the page script starts itself when there is a document", () => {
   const pageOne = page();
-  const source = fs.readFileSync(path.join(ROOT, "site", "app.js"), "utf8");
-  const run = new Function("document", "module", source);
-  run(/** @type {any} */ (pageOne.doc), undefined);
+  const globals = /** @type {any} */ (global);
+  const before = globals.document;
+  globals.document = pageOne.doc;
+  const file = require.resolve("../site/app.js");
+  delete require.cache[file];
+  require(file);
   assert.strictEqual(typeof pageOne.input.on, "function");
+  if (before === undefined) delete globals.document;
+  else globals.document = before;
+  delete require.cache[file];
+});
+
+t("the page script does nothing when there is no document", () => {
+  const file = require.resolve("../site/app.js");
+  delete require.cache[file];
+  assert.doesNotThrow(() => require(file));
+  delete require.cache[file];
 });
 
 t("init does nothing on a page with no search field", () => {

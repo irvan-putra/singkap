@@ -158,8 +158,9 @@ function constantPool(b, start) {
       pool.push(null);
       p += 5;
     } else {
-      /* c8 ignore next 1 -- the same guard as malformed() itself */
+      /* c8 ignore start -- the same guard as malformed() itself */
       malformed("unknown constant pool tag " + tag + " at " + p);
+      /* c8 ignore stop */
     }
   }
   return { pool, next: p };

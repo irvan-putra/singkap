@@ -48,7 +48,8 @@ function newestFirst(a, b) {
     const diff = (right[i] || 0) - (left[i] || 0);
     if (diff !== 0) return diff;
   }
-  return a < b ? -1 : a > b ? 1 : 0;
+  // Every segment compared equal, so the versions are the same version.
+  return 0;
 }
 
 /**
