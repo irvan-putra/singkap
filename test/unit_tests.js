@@ -900,6 +900,67 @@ t("get uses the real transport when none is given", async () => {
 });
 
 // --- the tools as commands: the entry point each check runs ---
+t(
+  "start runs the command only when the file is the one node was asked to run",
+  () => {
+    const cli = require("../tools/cli.js");
+    /** @type {string[]} */
+    const ran = [];
+    cli.start(true, () => ran.push("ran"));
+    cli.start(false, () => ran.push("not this one"));
+    assert.deepStrictEqual(ran, ["ran"]);
+  },
+);
+t(
+  "each command returns zero on this repository and one on a broken one",
+  () => {
+    const quiet = console.log;
+    const loud = console.error;
+    console.log = () => {};
+    console.error = () => {};
+    try {
+      assert.strictEqual(drift.main(ROOT), 0);
+      assert.strictEqual(links.main(ROOT), 0);
+      assert.strictEqual(sources.main(ROOT), 0);
+      assert.strictEqual(generate.main(ROOT), 0);
+      assert.strictEqual(buildSite.main(ROOT), 0);
+
+      const broken = temp({ "site/index.html": '<a href="./gone.html">x</a>' });
+      assert.strictEqual(links.main(broken), 1);
+      assert.strictEqual(sources.main(broken), 1);
+      fs.writeFileSync(path.join(broken, "SOURCES.md"), "- no date\n");
+      assert.strictEqual(sources.main(broken), 1);
+      assert.throws(() => generate.main(broken), /no jars/);
+    } finally {
+      console.log = quiet;
+      console.error = loud;
+    }
+    assert.strictEqual(drift.main(temp({})), 1);
+  },
+);
+t("fetch_jar and bootstrap return a code rather than exiting", async () => {
+  const quiet = console.log;
+  const loud = console.error;
+  console.log = () => {};
+  console.error = () => {};
+  try {
+    assert.strictEqual(await fetchJar.main([]), 2);
+    assert.strictEqual(await fetchJar.main(["latest"]), 1);
+    const dir = temp({ gitleaks: "here", actionlint: "here" });
+    assert.strictEqual(await bootstrap.main([dir]), 0);
+    const broken = temp({});
+    fs.mkdirSync(path.join(broken, "data", "jars"), { recursive: true });
+    fs.writeFileSync(
+      path.join(broken, "data", "jars", "shadows-framework-1.0.0.jar"),
+      "not a zip",
+    );
+    assert.throws(() => generate.main(broken), /not a zip/);
+  } finally {
+    console.log = quiet;
+    console.error = loud;
+  }
+});
+
 t("every tool runs as a command and says what it found", () => {
   /** @type {Array<[string, string[], RegExp]>} */
   const quiet = [

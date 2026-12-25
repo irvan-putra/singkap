@@ -8,6 +8,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { start } = require("./cli.js");
 
 const ROOT = path.join(__dirname, "..");
 
@@ -130,15 +131,25 @@ module.exports = {
   ids,
   local,
   markdownLinks,
+  main,
 };
 
-if (require.main === module) {
-  const found = check(ROOT);
-  if (found.length === 0)
+/**
+ * The command: prints every bad link, and returns the exit code.
+ * @param {string} [root]
+ * @returns {number}
+ */
+function main(root) {
+  const found = check(root || ROOT);
+  if (found.length === 0) {
     console.log("links: every local link and fragment resolves");
-  else {
-    for (const bad of found)
-      console.error(bad.file + ": " + bad.target + ": " + bad.why);
-    process.exitCode = 1;
+    return 0;
   }
+  for (const bad of found)
+    console.error(bad.file + ": " + bad.target + ": " + bad.why);
+  return 1;
 }
+
+start(require.main === module, () => {
+  process.exitCode = main();
+});

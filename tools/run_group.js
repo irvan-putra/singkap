@@ -9,6 +9,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
+const { start } = require("./cli.js");
 
 const CONFIG = path.join(__dirname, "check_groups.json");
 
@@ -66,4 +67,6 @@ function main(name, opts) {
 
 module.exports = { CONFIG, config, main, stepsFor };
 
-if (require.main === module) process.exitCode = main(process.argv[2] || "all");
+start(require.main === module, () => {
+  process.exitCode = main(process.argv[2] || "all");
+});

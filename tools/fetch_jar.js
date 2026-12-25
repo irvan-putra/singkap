@@ -13,6 +13,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { MAVEN } = require("./generate.js");
 const { get } = require("./http.js");
+const { start } = require("./cli.js");
 
 const JARS = path.join(__dirname, "..", "data", "jars");
 
@@ -61,28 +62,40 @@ async function fetchVersion(version, options) {
   };
 }
 
-module.exports = { fetchVersion, settings };
-
-if (require.main === module) {
-  const version = process.argv[2];
+/**
+ * The command: adds one version, and returns the exit code. An async command, so the caller
+ * waits for it before the process exits.
+ * @param {string[]} argv
+ * @returns {Promise<number>}
+ */
+async function main(argv) {
+  const version = argv[0];
   if (!version) {
     console.error("usage: node tools/fetch_jar.js <version>");
-    process.exitCode = 2;
-  } else
-    fetchVersion(version).then(
-      (result) =>
-        console.log(
-          "wrote " +
-            result.file +
-            " (" +
-            result.bytes +
-            " bytes, sha256 " +
-            result.sha256 +
-            ")",
-        ),
-      (error) => {
-        console.error(error.message);
-        process.exitCode = 1;
-      },
+    return 2;
+  }
+  try {
+    const result = await fetchVersion(version);
+    console.log(
+      "wrote " +
+        result.file +
+        " (" +
+        result.bytes +
+        " bytes, sha256 " +
+        result.sha256 +
+        ")",
     );
+    return 0;
+  } catch (error) {
+    console.error(/** @type {Error} */ (error).message);
+    return 1;
+  }
 }
+
+module.exports = { fetchVersion, main, settings };
+
+start(require.main === module, () => {
+  main(process.argv.slice(2)).then((code) => {
+    process.exitCode = code;
+  });
+});

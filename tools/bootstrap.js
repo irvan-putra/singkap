@@ -11,6 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { get } = require("./http.js");
+const { start } = require("./cli.js");
 
 const BINARIES = [
   {
@@ -92,18 +93,27 @@ async function install(options) {
   return have;
 }
 
-module.exports = { BINARIES, install, settings, untar };
-
-if (require.main === module) {
-  const dir = process.argv[2];
-  install(dir ? { dir } : undefined).then(
-    (have) =>
-      console.log(
-        "tools: " + have.map((file) => path.basename(file)).join(", "),
-      ),
-    (error) => {
-      console.error(error.message);
-      process.exitCode = 1;
-    },
-  );
+/**
+ * The command: installs into the directory given, or the default one, and returns the code.
+ * @param {string[]} argv
+ * @returns {Promise<number>}
+ */
+async function main(argv) {
+  const dir = argv[0];
+  try {
+    const have = await install(dir ? { dir } : undefined);
+    console.log("tools: " + have.map((file) => path.basename(file)).join(", "));
+    return 0;
+  } catch (error) {
+    console.error(/** @type {Error} */ (error).message);
+    return 1;
+  }
 }
+
+module.exports = { BINARIES, install, main, settings, untar };
+
+start(require.main === module, () => {
+  main(process.argv.slice(2)).then((code) => {
+    process.exitCode = code;
+  });
+});

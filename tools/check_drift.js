@@ -9,6 +9,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { build } = require("./generate.js");
+const { start } = require("./cli.js");
 
 /**
  * Files this build owns that are on disk but no longer generated: a removed version's page
@@ -75,12 +76,29 @@ function report(found) {
   return lines.join("\n") + "\nrun `npm run generate` and commit the result";
 }
 
-module.exports = { drift, report, stale };
-
-if (require.main === module) {
-  const found = report(drift(path.join(__dirname, "..")));
+/**
+ * The command: prints what drifted, and returns the exit code.
+ * @param {string} [root]
+ * @returns {number}
+ */
+function main(root) {
+  let found;
+  try {
+    found = report(drift(root || path.join(__dirname, "..")));
+  } catch (error) {
+    console.error(/** @type {Error} */ (error).message);
+    return 1;
+  }
   if (found) {
     console.error(found);
-    process.exitCode = 1;
-  } else console.log("drift: the page and the data match the jar");
+    return 1;
+  }
+  console.log("drift: the page and the data match the jar");
+  return 0;
 }
+
+module.exports = { drift, main, report, stale };
+
+start(require.main === module, () => {
+  process.exitCode = main();
+});

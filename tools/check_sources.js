@@ -6,6 +6,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { start } = require("./cli.js");
 
 const FILE = "SOURCES.md";
 const DATE = /^(\d{1,2}) ([A-Z][a-z]+) (\d{4}):/;
@@ -109,15 +110,29 @@ function checkRepo(root) {
   return check(text, (file) => fs.existsSync(path.join(root, file)));
 }
 
-module.exports = { FILE, canonical, check, checkRepo };
+module.exports = { FILE, canonical, check, checkRepo, main };
 
-if (require.main === module) {
-  const found = checkRepo(path.join(__dirname, ".."));
-  if (found.length === 0)
-    console.log("sources: every entry has its four parts");
-  else {
-    for (const bad of found)
-      console.error(FILE + ":" + bad.line + ": " + bad.why);
-    process.exitCode = 1;
+/**
+ * The command: prints every unreadable entry, and returns the exit code.
+ * @param {string} [root]
+ * @returns {number}
+ */
+function main(root) {
+  const at = root || path.join(__dirname, "..");
+  if (!fs.existsSync(path.join(at, FILE))) {
+    console.error(FILE + " is missing, so there is no list to read");
+    return 1;
   }
+  const found = checkRepo(at);
+  if (found.length === 0) {
+    console.log("sources: every entry has its four parts");
+    return 0;
+  }
+  for (const bad of found)
+    console.error(FILE + ":" + bad.line + ": " + bad.why);
+  return 1;
 }
+
+start(require.main === module, () => {
+  process.exitCode = main();
+});

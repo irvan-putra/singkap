@@ -5,6 +5,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { start } = require("./cli.js");
 
 /**
  * Copies every file under `from` into `to`, which is emptied first.
@@ -31,10 +32,20 @@ function copy(from, to) {
   return copied.sort();
 }
 
-module.exports = { copy };
-
-if (require.main === module) {
-  const root = path.join(__dirname, "..");
+/**
+ * The command: copies site/ to _site/ and says what it published.
+ * @param {string} [at]
+ * @returns {number}
+ */
+function main(at) {
+  const root = at || path.join(__dirname, "..");
   const copied = copy(path.join(root, "site"), path.join(root, "_site"));
   for (const file of copied) console.log("published " + file);
+  return 0;
 }
+
+module.exports = { copy, main };
+
+start(require.main === module, () => {
+  process.exitCode = main();
+});

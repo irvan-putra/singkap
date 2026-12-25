@@ -11,6 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { readZip } = require("./jar.js");
 const { catalogue } = require("./catalogue.js");
+const { start } = require("./cli.js");
 
 const JARS = path.join("data", "jars");
 const ARTIFACT = "org.robolectric:shadows-framework";
@@ -300,13 +301,24 @@ module.exports = {
   page,
   pageHref,
   picker,
+  main,
   readJars,
   rows,
   write,
 };
 
-if (require.main === module) {
-  const root = path.join(__dirname, "..");
+/**
+ * The command: writes every generated file and says which.
+ * @param {string} [at]
+ * @returns {number}
+ */
+function main(at) {
+  const root = at || path.join(__dirname, "..");
   write(root);
   for (const file of build(root).keys()) console.log("wrote " + file);
+  return 0;
 }
+
+start(require.main === module, () => {
+  process.exitCode = main();
+});
