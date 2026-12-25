@@ -916,8 +916,8 @@ t(
   () => {
     const quiet = console.log;
     const loud = console.error;
-    console.log = () => {};
-    console.error = () => {};
+    console.log = () => "quiet";
+    console.error = () => "quiet";
     try {
       assert.strictEqual(drift.main(ROOT), 0);
       assert.strictEqual(links.main(ROOT), 0);
