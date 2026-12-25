@@ -35,7 +35,11 @@ function temp(files) {
   return dir;
 }
 
-/** A class file built by hand, so the annotation shapes no jar here uses can be tested. */
+/**
+ * A class file built by hand, so the annotation shapes no jar here uses can be tested.
+ * @param {{targets?: string[], inSdk?: boolean}} [options]
+ * @returns {Buffer & {meta?: {enumTagAt: number}}}
+ */
 function craftClass(options) {
   const opts = options || {};
   const targets =
@@ -84,6 +88,7 @@ function craftClass(options) {
     bytes.writeInt32BE(value, 1);
     return add("i:" + value, bytes);
   };
+  /** @param {number} value */
   const u2 = (value) => {
     const bytes = Buffer.alloc(2);
     bytes.writeUInt16BE(value, 0);
@@ -155,8 +160,9 @@ function craftClass(options) {
     enumName >> 8,
     enumName & 0xff,
   ]);
-  file.meta = { enumTagAt: file.indexOf(pattern) };
-  return file;
+  const out = /** @type {Buffer & {meta?: {enumTagAt: number}}} */ (file);
+  out.meta = { enumTagAt: file.indexOf(pattern) };
+  return out;
 }
 
 // --- tools/jar.js: the zip and the class files in it ---
@@ -197,7 +203,9 @@ t("className reads a descriptor, an array and a primitive", () => {
 t("readClass finds @Implements and its flag", () => {
   const entries = jar.readZip(fs.readFileSync(JAR));
   const view = jar.readClass(
-    entries.get("org/robolectric/shadows/ShadowView.class"),
+    /** @type {Buffer} */ (
+      entries.get("org/robolectric/shadows/ShadowView.class")
+    ),
   );
   assert.strictEqual(view.name, "org/robolectric/shadows/ShadowView");
   assert.deepStrictEqual(view.implements, {
@@ -205,7 +213,9 @@ t("readClass finds @Implements and its flag", () => {
     isInAndroidSdk: true,
   });
   const camera = jar.readClass(
-    entries.get("org/robolectric/shadows/ShadowCameraDeviceImpl.class"),
+    /** @type {Buffer} */ (
+      entries.get("org/robolectric/shadows/ShadowCameraDeviceImpl.class")
+    ),
   );
   assert.deepStrictEqual(camera.implements, {
     targets: ["android.hardware.camera2.impl.CameraDeviceImpl"],
@@ -249,10 +259,18 @@ t("readClass returns nothing for a class with no @Implements", () => {
       name.endsWith(".class") &&
       !bytes.includes("Lorg/robolectric/annotation/Implements;"),
   );
-  assert.strictEqual(jar.readClass(plain[1]).implements, null);
+  assert.strictEqual(
+    jar.readClass(/** @type {Buffer} */ (/** @type {any} */ (plain)[1]))
+      .implements,
+    null,
+  );
 });
 
-/** A one-entry zip whose member is stored, not deflated: the other half of the zip reader. */
+/**
+ * A one-entry zip whose member is stored, not deflated: the other half of the zip reader.
+ * @param {string} name
+ * @param {Buffer} data
+ */
 function storedZip(name, data) {
   const local = Buffer.alloc(30);
   local.writeUInt32LE(0x04034b50, 0);
@@ -280,7 +298,7 @@ function storedZip(name, data) {
 
 t("readZip reads a stored member as well as a deflated one", () => {
   const entries = jar.readZip(storedZip("a/b.txt", Buffer.from("hello")));
-  assert.strictEqual(entries.get("a/b.txt").toString("utf8"), "hello");
+  assert.strictEqual(String(entries.get("a/b.txt")), "hello");
 });
 
 // --- tools/catalogue.js: names and the catalogue ---
@@ -410,14 +428,14 @@ t("build writes an older version as its own page", () => {
   const files = generate.build(root);
   assert.ok(files.has(path.join("site", "v-4.13.html")));
   assert.ok(
-    files
-      .get(path.join("site", "index.html"))
-      .includes("what Robolectric 4.14.1 shadows"),
+    String(files.get(path.join("site", "index.html"))).includes(
+      "what Robolectric 4.14.1 shadows",
+    ),
   );
   assert.ok(
-    files
-      .get(path.join("site", "v-4.13.html"))
-      .includes('<a href="./">4.14.1</a>'),
+    String(files.get(path.join("site", "v-4.13.html"))).includes(
+      '<a href="./">4.14.1</a>',
+    ),
   );
   assert.throws(
     () => generate.build(temp({ "data/jars/keep.txt": "" })),
@@ -493,7 +511,7 @@ t("drift reports a page that no longer matches", () => {
   ]);
   assert.deepStrictEqual(found.differing, [path.join("site", "index.html")]);
   assert.strictEqual(found.stale.length, 1);
-  const said = drift.report(found);
+  const said = String(drift.report(found));
   assert.ok(said.includes("npm run generate"));
   assert.strictEqual(
     drift.report({ missing: [], differing: [], stale: [] }),
@@ -677,6 +695,7 @@ t("checkRepo passes on this repository", () =>
 t("install downloads what is missing and skips what is there", async () => {
   const dir = temp({});
   const archive = Buffer.from("tar");
+  /** @type {string[]} */
   const say = [];
   const get = async () => archive;
   const untar = (
@@ -793,12 +812,14 @@ t("untar unpacks one member of a real archive", () => {
 // --- tools/http.js: the one network function ---
 /** A stand-in for node:https that answers whatever the test says. @param {any} answer */
 function transport(answer) {
-  return {
+  /** @type {any} */
+  const fake = {
     get(
       /** @type {string} */ url,
       /** @type {any} */ _options,
       /** @type {any} */ handler,
     ) {
+      /** @type {Record<string, any>} */
       const handlers = {};
       const request = {
         on(/** @type {string} */ kind, /** @type {any} */ fn) {
@@ -810,6 +831,7 @@ function transport(answer) {
       return request;
     },
   };
+  return fake;
 }
 /** @param {Buffer | string} body @param {number} status @param {string} [location] */
 function response(body, status, location) {
@@ -830,6 +852,7 @@ t("get returns the body", async () => {
   assert.strictEqual(body.toString("utf8"), "hello");
 });
 t("get follows a redirect", async () => {
+  /** @type {string[]} */
   const seen = [];
   const body = await http.get(
     "https://example.com/a",
@@ -868,7 +891,7 @@ t("get passes a connection error on", async () => {
     },
   };
   await assert.rejects(
-    http.get("https://example.com/a", failing),
+    http.get("https://example.com/a", /** @type {any} */ (failing)),
     /connection refused/,
   );
 });
@@ -878,6 +901,7 @@ t("get uses the real transport when none is given", async () => {
 
 // --- the tools as commands: the entry point each check runs ---
 t("every tool runs as a command and says what it found", () => {
+  /** @type {Array<[string, string[], RegExp]>} */
   const quiet = [
     ["check_drift.js", [], /drift: the page and the data match the jar/],
     ["check_links.js", [], /links: every local link and fragment resolves/],
@@ -940,7 +964,9 @@ t("stepsFor reads a group and flattens all", () => {
 });
 t("main stops at the first failing step", () => {
   const cfg = { groups: { a: ["one", "two"] } };
+  /** @type {string[]} */
   const ran = [];
+  /** @type {string[]} */
   const said = [];
   const quiet = console.log;
   console.log = (line) => said.push(line);
@@ -993,6 +1019,7 @@ t("shows filters by mode and by text", () => {
 /** A document just real enough for the page script. */
 function page() {
   const status = { textContent: "" };
+  /** @type {any} */
   const input = { value: "", on: null };
   input.addEventListener = (
     /** @type {string} */ kind,

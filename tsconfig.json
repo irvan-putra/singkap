@@ -6,7 +6,7 @@
     "strict": true,
     "target": "es2022",
     "module": "commonjs",
-    "lib": ["es2022", "dom"],
+    "lib": ["es2022", "dom", "dom.iterable"],
     "types": ["node"]
   },
   "include": ["tools/**/*.js", "site/**/*.js", "test/**/*.js"]
