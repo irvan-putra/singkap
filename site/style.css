@@ -67,6 +67,10 @@ p {
   margin: 0 0 0.9rem;
 }
 
+a {
+  color: inherit;
+}
+
 .lede {
   font-size: 1.1rem;
   color: var(--muted);
@@ -246,10 +250,6 @@ footer {
   padding-top: 1rem;
   color: var(--muted);
   font-size: 0.92rem;
-}
-
-a {
-  color: inherit;
 }
 
 @media (max-width: 40rem) {

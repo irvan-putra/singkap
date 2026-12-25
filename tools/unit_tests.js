@@ -310,7 +310,7 @@ t("install refuses an archive whose sha256 is not the pinned one", async () => {
   const get = async () => Buffer.from("not the pinned bytes");
   const untar = () => assert.fail("nothing should be unpacked");
   const binaries = [{ name: "fake", version: "1.0.0", url: "https://example.com/fake.tar.gz", sha256: "00", member: "fake" }];
-  await assert.rejects(bootstrap.install({ dir, get, untar, binaries, say: () => {} }), /sha256 is/);
+  await assert.rejects(bootstrap.install({ dir, get, untar, binaries, say: () => "quiet" }), /sha256 is/);
 });
 
 t("untar unpacks one member of a real archive", () => {
