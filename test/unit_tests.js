@@ -938,6 +938,36 @@ t(
     assert.strictEqual(drift.main(temp({})), 1);
   },
 );
+t("drift says what differs rather than throwing", () => {
+  const quiet = console.log;
+  const loud = console.error;
+  console.log = () => "quiet";
+  console.error = () => "quiet";
+  try {
+    const root = temp({});
+    fs.mkdirSync(path.join(root, "data", "jars"), { recursive: true });
+    fs.copyFileSync(
+      JAR,
+      path.join(root, "data", "jars", "shadows-framework-4.14.1.jar"),
+    );
+    generate.write(root);
+    fs.writeFileSync(path.join(root, "site", "index.html"), "hand edited");
+    assert.strictEqual(drift.main(root), 1);
+  } finally {
+    console.log = quiet;
+    console.error = loud;
+  }
+});
+t("run_group runs a step through npm and names the group", () => {
+  /** @param {any} status */
+  /** @param {any} status */
+  const spawn = (status) => /** @type {any} */ (() => ({ status }));
+  assert.strictEqual(groups.runStep("x", spawn(0)), 0);
+  assert.strictEqual(groups.runStep("x", spawn(3)), 3);
+  assert.strictEqual(groups.runStep("x", spawn(null)), 1);
+  assert.strictEqual(groups.groupName([]), "all");
+  assert.strictEqual(groups.groupName(["web"]), "web");
+});
 t("fetch_jar and bootstrap return a code rather than exiting", async () => {
   const quiet = console.log;
   const loud = console.error;
@@ -946,8 +976,37 @@ t("fetch_jar and bootstrap return a code rather than exiting", async () => {
   try {
     assert.strictEqual(await fetchJar.main([]), 2);
     assert.strictEqual(await fetchJar.main(["latest"]), 1);
+    const body = Buffer.from("jar bytes");
+    const sha1 = require("node:crypto")
+      .createHash("sha1")
+      .update(body)
+      .digest("hex");
+    const jars = temp({});
+    const options = {
+      dir: jars,
+      get: async (/** @type {string} */ url) =>
+        url.endsWith(".sha1") ? Buffer.from(sha1) : body,
+    };
+    assert.strictEqual(await fetchJar.main(["4.15.0"], options), 0);
+    assert.strictEqual(
+      await fetchJar.main(["4.15.0"], {
+        ...options,
+        get: async (/** @type {string} */ url) =>
+          url.endsWith(".sha1") ? Buffer.from("deadbeef") : body,
+      }),
+      1,
+    );
     const dir = temp({ gitleaks: "here", actionlint: "here" });
     assert.strictEqual(await bootstrap.main([dir]), 0);
+    assert.strictEqual(
+      await bootstrap.main([], { binaries: [], say: () => "quiet" }),
+      0,
+    );
+    const notADirectory = temp({ "a-file": "x" });
+    assert.strictEqual(
+      await bootstrap.main([path.join(notADirectory, "a-file", "bin")]),
+      1,
+    );
     const broken = temp({});
     fs.mkdirSync(path.join(broken, "data", "jars"), { recursive: true });
     fs.writeFileSync(

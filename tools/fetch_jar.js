@@ -66,16 +66,17 @@ async function fetchVersion(version, options) {
  * The command: adds one version, and returns the exit code. An async command, so the caller
  * waits for it before the process exits.
  * @param {string[]} argv
+ * @param {{get?: (url: string) => Promise<Buffer>, dir?: string}} [options]
  * @returns {Promise<number>}
  */
-async function main(argv) {
+async function main(argv, options) {
   const version = argv[0];
   if (!version) {
     console.error("usage: node tools/fetch_jar.js <version>");
     return 2;
   }
   try {
-    const result = await fetchVersion(version);
+    const result = await fetchVersion(version, options);
     console.log(
       "wrote " +
         result.file +

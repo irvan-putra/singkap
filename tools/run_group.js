@@ -13,6 +13,29 @@ const { start } = require("./cli.js");
 
 const CONFIG = path.join(__dirname, "check_groups.json");
 
+/**
+ * Runs one step as `npm run <step>`, and returns its exit code.
+ * @param {string} step
+ * @param {typeof spawnSync} [spawn]
+ * @returns {number}
+ */
+function runStep(step, spawn) {
+  const done = (spawn || spawnSync)("npm", ["run", step], {
+    stdio: "inherit",
+  }).status;
+  // `status || 1` was the bug that made every passing step read as a failure: 0 is falsy.
+  return done === null ? 1 : done;
+}
+
+/**
+ * The group a command line asks for.
+ * @param {string[]} argv
+ * @returns {string}
+ */
+function groupName(argv) {
+  return argv[0] || "all";
+}
+
 /** @returns {{groups: Record<string, string[]>}} */
 function config() {
   return JSON.parse(fs.readFileSync(CONFIG, "utf8"));
@@ -46,13 +69,7 @@ function main(name, opts) {
   const o = Object.assign(
     {
       cfg: config(),
-      run: (/** @type {string} */ step) => {
-        const done = spawnSync("npm", ["run", step], {
-          stdio: "inherit",
-        }).status;
-        // `status || 1` was the bug that made every passing step read as a failure: 0 is falsy.
-        return done === null ? 1 : done;
-      },
+      run: (/** @type {string} */ step) => runStep(step),
     },
     opts,
   );
@@ -65,8 +82,8 @@ function main(name, opts) {
   return 0;
 }
 
-module.exports = { CONFIG, config, main, stepsFor };
+module.exports = { CONFIG, config, groupName, main, runStep, stepsFor };
 
 start(require.main === module, () => {
-  process.exitCode = main(process.argv[2] || "all");
+  process.exitCode = main(groupName(process.argv.slice(2)));
 });

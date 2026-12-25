@@ -96,12 +96,15 @@ async function install(options) {
 /**
  * The command: installs into the directory given, or the default one, and returns the code.
  * @param {string[]} argv
+ * @param {{dir?: string, get?: (url: string) => Promise<Buffer>, untar?: (archive: Buffer, dir: string, member: string) => void, say?: (line: string) => void, binaries?: typeof BINARIES}} [options]
  * @returns {Promise<number>}
  */
-async function main(argv) {
+async function main(argv, options) {
   const dir = argv[0];
+  const opts = { ...options };
+  if (dir) opts.dir = dir;
   try {
-    const have = await install(dir ? { dir } : undefined);
+    const have = await install(opts);
     console.log("tools: " + have.map((file) => path.basename(file)).join(", "));
     return 0;
   } catch (error) {
