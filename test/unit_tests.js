@@ -1048,6 +1048,13 @@ t("main stops at the first failing step", () => {
   }
   assert.ok(said.includes("all checks passed"));
 });
+t("the default runner runs a step through npm", () => {
+  // A script that does not exist: npm exits non-zero, which is the code main returns.
+  const code = groups.main("x", {
+    cfg: { groups: { x: ["definitely-not-a-script"] } },
+  });
+  assert.notStrictEqual(code, 0);
+});
 t("the check list names every group the workflows run", () => {
   const cfg = groups.config();
   assert.deepStrictEqual(Object.keys(cfg.groups), [
