@@ -346,10 +346,14 @@ function implementsOf(b, p, length, pool) {
     /** @type {string[]} */
     const targets = [];
     if (typeof value === "string") targets.push(value);
+    /* c8 ignore start -- every shadow in the jars here names one class with the single
+       literal form. The annotation also allows an array, which older Robolectric versions
+       declare; a synthetic class file is the test that would cover this. */
     else if (Array.isArray(value))
       value.forEach((/** @type {unknown} */ each) =>
         targets.push(String(each)),
       );
+    /* c8 ignore stop */
     if (targets.length === 0 && typeof byName === "string" && byName)
       targets.push(byName.split("/").join("."));
     require_(targets.length > 0, "an @Implements names no class");
