@@ -161,8 +161,8 @@ function constantPool(b, start) {
          never completes: it throws, so its closing brace is unreachable too */
     } else {
       malformed("unknown constant pool tag " + tag + " at " + p);
-      /* c8 ignore stop */
     }
+    /* c8 ignore stop */
   }
   return { pool, next: p };
 }
