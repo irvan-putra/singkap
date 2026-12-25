@@ -11,6 +11,7 @@ const fs = require("node:fs");
 const https = require("node:https");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
+const { get } = require("./http.js");
 
 const BINARIES = [
   {
@@ -29,29 +30,6 @@ const BINARIES = [
   },
 ];
 
-/* c8 ignore start -- the real transport. The tests inject a fake, and the check runs
-   exercise this path against the pinned release. */
-/** @param {string} url @returns {Promise<Buffer>} */
-function get(url) {
-  return new Promise((resolve, reject) => {
-    https
-      .get(url, { headers: { "user-agent": "singkap" } }, (res) => {
-        const code = Number(res.statusCode);
-        if (code >= 300 && code < 400 && res.headers.location)
-          return resolve(get(new URL(res.headers.location, url).href));
-        /* c8 ignore next -- a server that answers badly is not something the tests stand up */
-        if (code !== 200) return reject(new Error(url + " answered " + code));
-        /** @type {Buffer[]} */
-        const chunks = [];
-        res.on("data", (chunk) => chunks.push(chunk));
-        res.on("end", () => resolve(Buffer.concat(chunks)));
-      })
-      /* c8 ignore next -- a dead connection is not something the tests stand up */
-      .on("error", reject);
-  });
-}
-
-/* c8 ignore stop */
 /**
  * Unpacks one member of a tar.gz into `dir`.
  * @param {Buffer} archive
@@ -98,7 +76,7 @@ async function install(options) {
   return have;
 }
 
-module.exports = { BINARIES, get, install, untar };
+module.exports = { BINARIES, install, untar };
 
 /* c8 ignore next 9 -- the CLI entry point is run by the checks, not by a unit test */
 if (require.main === module) {
