@@ -296,10 +296,7 @@ function member(b, p) {
 function readClass(b) {
   if (u4(b, 0) !== 0xcafebabe) malformed("not a class file");
   const { pool, next } = constantPool(b, 8);
-  const entry = pool[u2(b, next + 2)];
-  const name = String(
-    entry && entry.classIndex ? pool[entry.classIndex] : entry,
-  );
+  const name = String(pool[u2(b, next + 2)]);
   let p = next + 6;
   p += 2 * u2(b, p) + 2;
   const fields = u2(b, p);
@@ -344,13 +341,11 @@ function implementsOf(b, p, length, pool) {
     // others (javac emits the array form only when the annotation element is declared as
     // one), so both are read; `className` is the string form, for a class that is not on
     // the compile classpath at all.
-    const value = found.values.value;
-    const named = Array.isArray(value) ? value : [];
-    const single = typeof value === "string" ? [value] : [];
     const byName = found.values.className;
     /** @type {string[]} */
-    const targets = named
-      .concat(single)
+    const targets = []
+      .concat(found.values.value === undefined ? [] : found.values.value)
+      .filter((/** @type {unknown} */ n) => n !== undefined)
       .map((/** @type {unknown} */ n) => String(n));
     if (targets.length === 0 && typeof byName === "string" && byName)
       targets.push(byName.split("/").join("."));
