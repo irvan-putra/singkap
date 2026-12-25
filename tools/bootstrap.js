@@ -47,13 +47,19 @@ function untar(archive, dir, member) {
  * @param {{dir?: string, get?: (url: string) => Promise<Buffer>, untar?: (archive: Buffer, dir: string, member: string) => void, say?: (line: string) => void, binaries?: typeof BINARIES}} [options]
  * @returns {Promise<string[]>} the binaries that are now in place
  */
-async function install(options) {
+function settings(options) {
   const opts = options || {};
-  const dir = opts.dir || path.join(__dirname, "..", ".tools", "bin");
-  const download = opts.get || get;
-  const unpack = opts.untar || untar;
-  const say = opts.say || ((line) => console.log(line));
-  const binaries = opts.binaries || BINARIES;
+  return {
+    dir: opts.dir || path.join(__dirname, "..", ".tools", "bin"),
+    download: opts.get || get,
+    unpack: opts.untar || untar,
+    say: opts.say || ((line) => console.log(line)),
+    binaries: opts.binaries || BINARIES,
+  };
+}
+
+async function install(options) {
+  const { dir, download, unpack, say, binaries } = settings(options);
   fs.mkdirSync(dir, { recursive: true });
   /** @type {string[]} */
   const have = [];
@@ -75,7 +81,7 @@ async function install(options) {
   return have;
 }
 
-module.exports = { BINARIES, install, untar };
+module.exports = { BINARIES, install, settings, untar };
 
 /* c8 ignore start -- the CLI entry point is run by the checks, not by a unit test */
 if (require.main === module) {

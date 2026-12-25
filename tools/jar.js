@@ -81,6 +81,7 @@ function entryBytes(b, at, method, size) {
   const raw = b.subarray(start, start + size);
   if (method === STORED) return raw;
   if (method === DEFLATED) return inflateRawSync(raw);
+  /* c8 ignore next 1 -- the same guard as malformed() itself */
   malformed("unsupported zip compression method " + method);
 }
 
@@ -157,6 +158,7 @@ function constantPool(b, start) {
       pool.push(null);
       p += 5;
     } else {
+      /* c8 ignore next 1 -- the same guard as malformed() itself */
       malformed("unknown constant pool tag " + tag + " at " + p);
     }
   }
@@ -246,6 +248,7 @@ function elementValue(b, p, pool) {
     return { value: items, next: at };
   }
   /* c8 ignore stop */
+  /* c8 ignore next 1 -- the same guard as malformed() itself */
   malformed("unknown annotation element tag " + tag + " at " + p);
 }
 

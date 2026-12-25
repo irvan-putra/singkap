@@ -67,4 +67,5 @@ function main(name, opts) {
 
 module.exports = { CONFIG, config, main, stepsFor };
 
+/* c8 ignore next 1 -- the CLI entry point is run by npm, not by a unit test */
 if (require.main === module) process.exitCode = main(process.argv[2] || "all");

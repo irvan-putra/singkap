@@ -22,10 +22,13 @@ const JARS = path.join(__dirname, "..", "data", "jars");
  * @param {{get?: (url: string) => Promise<Buffer>, dir?: string}} [options]
  * @returns {Promise<{file: string, sha256: string, bytes: number}>}
  */
-async function fetchVersion(version, options) {
+function settings(options) {
   const opts = options || {};
-  const download = opts.get || get;
-  const dir = opts.dir || JARS;
+  return { download: opts.get || get, dir: opts.dir || JARS };
+}
+
+async function fetchVersion(version, options) {
+  const { download, dir } = settings(options);
   if (!/^\d+\.\d+\.\d+$/.test(version))
     throw new Error("not a version: " + version + " (expected 1.2.3)");
   const base = MAVEN + "/" + version + "/shadows-framework-" + version;
@@ -53,7 +56,7 @@ async function fetchVersion(version, options) {
   };
 }
 
-module.exports = { fetchVersion };
+module.exports = { fetchVersion, settings };
 
 /* c8 ignore start -- the CLI entry point is run by hand to add a version, not by a unit test */
 if (require.main === module) {

@@ -177,6 +177,8 @@ t("names and versions", () => {
   assert.strictEqual(generate.newestFirst("4.14.1", "4.14.1"), 0);
   assert.strictEqual(generate.newestFirst("4.14.1", "4.14.2"), 1);
   assert.strictEqual(generate.newestFirst("4.14.2", "4.14.1"), -1);
+  assert.strictEqual(generate.newestFirst("4.14", "4.14.1"), 1);
+  assert.strictEqual(generate.newestFirst("4.14.1", "4.14"), -1);
 });
 t("pageHref points at the newest page from anywhere", () => {
   assert.strictEqual(generate.pageHref("4.14.1", "4.14.1"), "./");
@@ -539,6 +541,42 @@ t("install downloads what is missing and skips what is there", async () => {
   assert.strictEqual(second.length, 1);
   assert.ok(say[say.length - 1].includes("already here"));
 });
+t("settings fills every default and keeps every given value", () => {
+  const quiet = () => "quiet";
+  const fake = async () => Buffer.alloc(0);
+  const unpack = () => "unpacked";
+  const given = bootstrap.settings({
+    dir: "/tmp/x",
+    get: fake,
+    untar: unpack,
+    say: quiet,
+    binaries: [],
+  });
+  assert.strictEqual(given.dir, "/tmp/x");
+  assert.strictEqual(given.download, fake);
+  assert.strictEqual(given.unpack, unpack);
+  assert.strictEqual(given.say, quiet);
+  assert.deepStrictEqual(given.binaries, []);
+  const byDefault = bootstrap.settings();
+  assert.ok(byDefault.dir.endsWith(path.join(".tools", "bin")));
+  assert.deepStrictEqual(byDefault.binaries, bootstrap.BINARIES);
+  assert.strictEqual(typeof byDefault.download, "function");
+  assert.strictEqual(typeof byDefault.unpack, "function");
+  assert.strictEqual(byDefault.say("said"), undefined);
+  assert.strictEqual(bootstrap.settings({}).dir, byDefault.dir);
+});
+t(
+  "fetchVersion settings fall back to the real transport and the jars directory",
+  () => {
+    const byDefault = fetchJar.settings();
+    assert.ok(byDefault.dir.endsWith(path.join("data", "jars")));
+    assert.strictEqual(typeof byDefault.download, "function");
+    const fake = async () => Buffer.alloc(0);
+    assert.strictEqual(fetchJar.settings({ get: fake }).download, fake);
+    assert.strictEqual(fetchJar.settings({ dir: "/tmp/y" }).dir, "/tmp/y");
+  },
+);
+
 t("install refuses an archive whose sha256 is not the pinned one", async () => {
   const dir = temp({});
   const get = async () => Buffer.from("not the pinned bytes");
@@ -717,6 +755,17 @@ t("init wires the search field and the buttons", () => {
   assert.strictEqual(pageOne.status.textContent, "1 of 2 shown.");
   assert.strictEqual(wired.update(), 1);
 });
+t(
+  "a page script loaded where document and module both exist does not start itself",
+  () => {
+    const pageOne = page();
+    const source = fs.readFileSync(path.join(ROOT, "site", "app.js"), "utf8");
+    const run = new Function("document", "module", source);
+    run(/** @type {any} */ (pageOne.doc), { exports: {} });
+    assert.strictEqual(pageOne.input.on, null);
+  },
+);
+
 t("the page script starts itself in a browser and not under node", () => {
   const pageOne = page();
   const source = fs.readFileSync(path.join(ROOT, "site", "app.js"), "utf8");
