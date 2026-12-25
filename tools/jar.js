@@ -25,7 +25,6 @@ const IMPLEMENTS = "Lorg/robolectric/annotation/Implements;";
  * @param {string} what
  * @returns {never}
  */
-/* c8 ignore next 3 */
 function malformed(what) {
   throw new Error(what);
 }
@@ -37,7 +36,6 @@ function malformed(what) {
  * @param {boolean} ok
  * @param {string} what
  */
-/* c8 ignore next 3 */
 function require_(ok, what) {
   if (!ok) malformed(what);
 }
@@ -95,7 +93,6 @@ function entryBytes(b, at, method, size) {
   const raw = b.subarray(start, start + size);
   if (method === STORED) return raw;
   if (method === DEFLATED) return inflateRawSync(raw);
-  /* c8 ignore next 1 -- the same guard as malformed() itself */
   malformed("unsupported zip compression method " + method);
 }
 
@@ -154,7 +151,6 @@ function constantPool(b, start) {
       pool.push(null);
       p += 5;
     } else if (tag === 5 || tag === 6) {
-      /* c8 ignore next 4 -- no class in a Robolectric jar carries a long or double constant */
       pool.push(null);
       pool.push(null);
       p += 9;
@@ -173,12 +169,9 @@ function constantPool(b, start) {
     } else if (tag === 17 || tag === 18) {
       pool.push(null);
       p += 5;
-      /* c8 ignore start -- the same guard as malformed() itself, and the block
-         never completes: it throws, so its closing brace is unreachable too */
     } else {
       malformed("unknown constant pool tag " + tag + " at " + p);
     }
-    /* c8 ignore stop */
   }
   // A class entry names its name in another slot; resolve those now so a reader gets the
   // name rather than a reference.
@@ -239,9 +232,6 @@ function elementValue(b, p, pool) {
   if (tag === "Z") return { value: pool[u2(b, p + 1)] !== 0, next: p + 3 };
   if ("BCDFIJS".includes(tag))
     return { value: pool[u2(b, p + 1)], next: p + 3 };
-  /* c8 ignore start -- the jars in data/jars use none of these three forms; they are read
-     because the annotation format allows them, and the first multi-target shadow will need
-     the array one. A synthetic class file is the test that would cover them. */
   if (tag === "e")
     return {
       value: {
@@ -269,8 +259,6 @@ function elementValue(b, p, pool) {
     }
     return { value: items, next: at };
   }
-  /* c8 ignore stop */
-  /* c8 ignore next 1 -- the same guard as malformed() itself */
   malformed("unknown annotation element tag " + tag + " at " + p);
 }
 
@@ -312,7 +300,6 @@ function readClass(b) {
     const length = u4(b, p + 2);
     if (attribute === "RuntimeVisibleAnnotations")
       return { name, implements: implementsOf(b, p + 6, length, pool) };
-    /* c8 ignore next 1 -- javac writes RuntimeVisibleAnnotations first in every shadow here */
     p += 6 + length;
   }
   return { name, implements: null };
@@ -346,14 +333,10 @@ function implementsOf(b, p, length, pool) {
     /** @type {string[]} */
     const targets = [];
     if (typeof value === "string") targets.push(value);
-    /* c8 ignore start -- every shadow in the jars here names one class with the single
-       literal form. The annotation also allows an array, which older Robolectric versions
-       declare; a synthetic class file is the test that would cover this. */
     else if (Array.isArray(value))
       value.forEach((/** @type {unknown} */ each) =>
         targets.push(String(each)),
       );
-    /* c8 ignore stop */
     if (targets.length === 0 && typeof byName === "string" && byName)
       targets.push(byName.split("/").join("."));
     require_(targets.length > 0, "an @Implements names no class");

@@ -33,11 +33,150 @@ function temp(files) {
   return dir;
 }
 
+/** A class file built by hand, so the annotation shapes no jar here uses can be tested. */
+function craftClass(options) {
+  const opts = options || {};
+  const targets =
+    opts.targets === undefined
+      ? ["Landroid/view/View;", "Landroid/widget/TextView;"]
+      : opts.targets;
+  const inSdk = opts.inSdk !== false;
+  /** @type {Buffer[]} */
+  const pool = [];
+  /** @type {Map<string, number>} */
+  const index = new Map();
+  let slots = 0;
+  /**
+   * @param {string} key
+   * @param {Buffer} bytes
+   * @param {number} [size] how many pool slots the entry takes
+   */
+  const add = (key, bytes, size) => {
+    if (!index.has(key)) {
+      pool.push(bytes);
+      index.set(key, slots + 1);
+      slots += size || 1;
+    }
+    return /** @type {number} */ (index.get(key));
+  };
+  /** @param {string} text */
+  const utf8 = (text) => {
+    const body = Buffer.from(text, "utf8");
+    const head = Buffer.alloc(3);
+    head[0] = 1;
+    head.writeUInt16BE(body.length, 1);
+    return add("u:" + text, Buffer.concat([head, body]));
+  };
+  /** @param {string} name */
+  const cls = (name) => {
+    const at = utf8(name);
+    const bytes = Buffer.alloc(3);
+    bytes[0] = 7;
+    bytes.writeUInt16BE(at, 1);
+    return add("c:" + name, bytes);
+  };
+  /** @param {number} value */
+  const int = (value) => {
+    const bytes = Buffer.alloc(5);
+    bytes[0] = 3;
+    bytes.writeInt32BE(value, 1);
+    return add("i:" + value, bytes);
+  };
+  const u2 = (value) => {
+    const bytes = Buffer.alloc(2);
+    bytes.writeUInt16BE(value, 0);
+    return bytes;
+  };
+
+  // A Long constant, which takes two pool slots: the reader has to step over both.
+  const longBytes = Buffer.alloc(9);
+  longBytes[0] = 5;
+  longBytes.writeBigInt64BE(1n, 1);
+  add("l:1", longBytes, 2);
+  const thisClass = cls("org/robolectric/shadows/ShadowSynthetic");
+  const type = utf8("Lorg/robolectric/annotation/Implements;");
+  const valueName = utf8("value");
+  const sdkName = utf8("isInAndroidSdk");
+  const modeName = utf8("mode");
+  const enumType = utf8("Lorg/robolectric/annotation/LooperMode$Mode;");
+  const enumName = utf8("LEGACY");
+  const innerName = utf8("inner");
+  const innerType = utf8("Lorg/robolectric/annotation/Inner;");
+  const attributeName = utf8("RuntimeVisibleAnnotations");
+  // An attribute that is not the annotation, so the reader has to skip one to reach it.
+  const sourceFile = utf8("SourceFile");
+  const sourceFileName = utf8("ShadowSynthetic.java");
+
+  /** @type {Buffer[]} */
+  const elements = [];
+  const pairs = (targets.length ? 1 : 0) + 3;
+  if (targets.length) {
+    elements.push(u2(valueName), Buffer.from("["), u2(targets.length));
+    for (const target of targets)
+      elements.push(Buffer.from("c"), u2(cls(target)));
+  }
+  elements.push(u2(sdkName), Buffer.from("Z"), u2(int(inSdk ? 1 : 0)));
+  elements.push(u2(modeName), Buffer.from("e"), u2(enumType), u2(enumName));
+  elements.push(u2(innerName), Buffer.from("@"), u2(innerType), u2(0));
+
+  const annotation = Buffer.concat([u2(type), u2(pairs), ...elements]);
+  const body = Buffer.concat([u2(1), annotation]);
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(body.length, 0);
+  const skipped = Buffer.alloc(4);
+  skipped.writeUInt32BE(2, 0);
+  const attribute = Buffer.concat([
+    u2(sourceFile),
+    skipped,
+    u2(sourceFileName),
+    u2(attributeName),
+    length,
+    body,
+  ]);
+  const header = Buffer.alloc(10);
+  header.writeUInt32BE(0xcafebabe, 0);
+  header.writeUInt16BE(0, 4);
+  header.writeUInt16BE(52, 6);
+  header.writeUInt16BE(slots + 1, 8);
+  const tail = Buffer.alloc(8);
+  tail.writeUInt16BE(0x21, 0);
+  tail.writeUInt16BE(thisClass, 2);
+  tail.writeUInt16BE(0, 4);
+  tail.writeUInt16BE(0, 6);
+  const counts = Buffer.concat([u2(0), u2(0), u2(2)]);
+  const file = Buffer.concat([header, ...pool, tail, counts, attribute]);
+  // The enum element's tag, so a test can break exactly that byte.
+  const pattern = Buffer.from([
+    0x65,
+    enumType >> 8,
+    enumType & 0xff,
+    enumName >> 8,
+    enumName & 0xff,
+  ]);
+  file.meta = { enumTagAt: file.indexOf(pattern) };
+  return file;
+}
+
 // --- tools/jar.js: the zip and the class files in it ---
 t("readZip finds the classes in a real jar", () => {
   const entries = jar.readZip(fs.readFileSync(JAR));
   assert.ok(entries.has("org/robolectric/shadows/ShadowView.class"));
   assert.ok(entries.size > 1000);
+});
+t("readZip refuses a central directory entry that is not one", () => {
+  const bytes = storedZip("a.txt", Buffer.from("x"));
+  const at = bytes.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]));
+  bytes[at + 1] = 0x00;
+  assert.throws(() => jar.readZip(bytes), /bad central directory entry/);
+});
+t("readZip refuses a compression method it cannot undo", () => {
+  const bytes = storedZip("a.txt", Buffer.from("x"));
+  // The central directory is what the reader trusts, so the method goes there.
+  bytes.writeUInt16LE(
+    12,
+    bytes.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02])) + 10,
+  );
+  assert.throws(() => jar.readZip(bytes), /unsupported zip compression method/);
 });
 t("readZip refuses something that is not a zip", () =>
   assert.throws(() => jar.readZip(Buffer.alloc(10)), /not a zip file/),
@@ -70,6 +209,36 @@ t("readClass finds @Implements and its flag", () => {
     targets: ["android.hardware.camera2.impl.CameraDeviceImpl"],
     isInAndroidSdk: false,
   });
+});
+t("readClass reads the array form, an enum and a nested annotation", () => {
+  const parsed = jar.readClass(craftClass({ inSdk: false }));
+  assert.deepStrictEqual(parsed.implements, {
+    targets: ["android.view.View", "android.widget.TextView"],
+    isInAndroidSdk: false,
+  });
+  assert.strictEqual(parsed.name, "org/robolectric/shadows/ShadowSynthetic");
+});
+t("readClass refuses an element tag it does not know", () => {
+  const bytes = craftClass({});
+  bytes[/** @type {any} */ (bytes).meta.enumTagAt] = "Q".charCodeAt(0);
+  assert.throws(() => jar.readClass(bytes), /unknown annotation element tag/);
+});
+t("readClass refuses an annotation that runs past its attribute", () => {
+  const bytes = craftClass({});
+  // The attribute's length field is the four bytes before its body.
+  bytes.writeUInt32BE(4, bytes.length - 36 - 4);
+  assert.throws(() => jar.readClass(bytes), /runs past its attribute/);
+});
+t("readClass refuses an @Implements that names no class", () =>
+  assert.throws(
+    () => jar.readClass(craftClass({ targets: [] })),
+    /names no class/,
+  ),
+);
+t("readClass refuses a constant pool tag it does not know", () => {
+  const bytes = craftClass({});
+  bytes[10] = 99;
+  assert.throws(() => jar.readClass(bytes), /unknown constant pool tag/);
 });
 t("readClass returns nothing for a class with no @Implements", () => {
   const entries = jar.readZip(fs.readFileSync(JAR));
