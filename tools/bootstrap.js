@@ -64,6 +64,11 @@ function settings(options) {
   };
 }
 
+/**
+ * Installs every binary that is not already installed.
+ * @param {{dir?: string, get?: (url: string) => Promise<Buffer>, untar?: (archive: Buffer, dir: string, member: string) => void, say?: (line: string) => void, binaries?: typeof BINARIES}} [options]
+ * @returns {Promise<string[]>} the binaries that are now in place
+ */
 async function install(options) {
   const { dir, download, unpack, say, binaries } = settings(options);
   fs.mkdirSync(dir, { recursive: true });
