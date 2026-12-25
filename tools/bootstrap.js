@@ -8,7 +8,6 @@
 
 const crypto = require("node:crypto");
 const fs = require("node:fs");
-const https = require("node:https");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { get } = require("./http.js");
