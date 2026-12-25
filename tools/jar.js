@@ -342,11 +342,12 @@ function implementsOf(b, p, length, pool) {
     // one), so both are read; `className` is the string form, for a class that is not on
     // the compile classpath at all.
     const byName = found.values.className;
+    const value = found.values.value;
     /** @type {string[]} */
-    const targets = []
-      .concat(found.values.value === undefined ? [] : found.values.value)
-      .filter((/** @type {unknown} */ n) => n !== undefined)
-      .map((/** @type {unknown} */ n) => String(n));
+    const targets = [];
+    if (Array.isArray(value))
+      for (const each of value) targets.push(String(each));
+    if (typeof value === "string") targets.push(value);
     if (targets.length === 0 && typeof byName === "string" && byName)
       targets.push(byName.split("/").join("."));
     require_(targets.length > 0, "an @Implements names no class");
