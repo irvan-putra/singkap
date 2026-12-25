@@ -246,6 +246,14 @@ tbody tr:nth-child(even) {
   background: var(--tint);
 }
 
+/* The badge column says one word, so it takes the least room the word needs and the two
+   name columns get the rest: a class name wrapped mid-word is hard to read. */
+th:last-child,
+td:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
 .badge {
   display: inline-block;
   border-radius: 0.3rem;
