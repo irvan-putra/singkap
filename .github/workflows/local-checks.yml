@@ -1,0 +1,26 @@
+name: Local checks
+
+# The deterministic half of patuh's rules, as the same commands an agent runs before a commit:
+# the commit identity, the guard copies, the hook pin, and the files patuh expects at the root.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The local rules
+        run: |
+          set -eu
+          . ci/git-identity.sh
+          sh ci/local-checks.sh identity
+          sh ci/local-checks.sh guards
+          sh ci/local-checks.sh pins
+          sh ci/local-checks.sh files

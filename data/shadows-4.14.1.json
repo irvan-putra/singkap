@@ -1,0 +1,5476 @@
+{
+  "artifact": "org.robolectric:shadows-framework:4.14.1",
+  "version": "4.14.1",
+  "jarFile": "shadows-framework-4.14.1.jar",
+  "jarSha256": "f3cf7785eecf9b2e80fbb4caac4c42f63eeea3506e289581c04696a56a494622",
+  "jarBytes": 4766936,
+  "classCount": 1560,
+  "shadowCount": 607,
+  "targetCount": 607,
+  "hiddenCount": 231,
+  "shadows": [
+    {
+      "name": "org.robolectric.shadows.ShadowAbsListView",
+      "targets": [
+        {
+          "name": "android.widget.AbsListView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAbsSpinner",
+      "targets": [
+        {
+          "name": "android.widget.AbsSpinner",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAccessibilityButtonController",
+      "targets": [
+        {
+          "name": "android.accessibilityservice.AccessibilityButtonController",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAccessibilityManager",
+      "targets": [
+        {
+          "name": "android.view.accessibility.AccessibilityManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAccessibilityNodeInfo",
+      "targets": [
+        {
+          "name": "android.view.accessibility.AccessibilityNodeInfo",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAccessibilityRecord",
+      "targets": [
+        {
+          "name": "android.view.accessibility.AccessibilityRecord",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAccessibilityService",
+      "targets": [
+        {
+          "name": "android.accessibilityservice.AccessibilityService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAccessibilityWindowInfo",
+      "targets": [
+        {
+          "name": "android.view.accessibility.AccessibilityWindowInfo",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAccountManager",
+      "targets": [
+        {
+          "name": "android.accounts.AccountManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowActivity",
+      "targets": [
+        {
+          "name": "android.app.Activity",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowActivityGroup",
+      "targets": [
+        {
+          "name": "android.app.ActivityGroup",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowActivityManager",
+      "targets": [
+        {
+          "name": "android.app.ActivityManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowActivityManagerNative",
+      "targets": [
+        {
+          "name": "android.app.ActivityManagerNative",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowActivityTaskManager",
+      "targets": [
+        {
+          "name": "android.app.ActivityTaskManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowActivityThread",
+      "targets": [
+        {
+          "name": "android.app.ActivityThread",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAdapterView",
+      "targets": [
+        {
+          "name": "android.widget.AdapterView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAlarmManager",
+      "targets": [
+        {
+          "name": "android.app.AlarmManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAlertController",
+      "targets": [
+        {
+          "name": "com.android.internal.app.AlertController",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAlertDialog",
+      "targets": [
+        {
+          "name": "android.app.AlertDialog",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAlertDialog$ShadowBuilder",
+      "targets": [
+        {
+          "name": "android.app.AlertDialog$Builder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAlwaysOnHotwordDetector",
+      "targets": [
+        {
+          "name": "android.service.voice.AlwaysOnHotwordDetector",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAlwaysOnHotwordDetector$ShadowRefreshAvailabilityTask",
+      "targets": [
+        {
+          "name": "android.service.voice.AlwaysOnHotwordDetector$RefreshAvailabiltyTask",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAmbientContextManager",
+      "targets": [
+        {
+          "name": "android.app.ambientcontext.AmbientContextManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAmbientDisplayConfiguration",
+      "targets": [
+        {
+          "name": "android.hardware.display.AmbientDisplayConfiguration",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAndroidBidi",
+      "targets": [
+        {
+          "name": "android.text.AndroidBidi",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAnnotationValidations",
+      "targets": [
+        {
+          "name": "com.android.internal.util.AnnotationValidations",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAppIntegrityManager",
+      "targets": [
+        {
+          "name": "android.content.integrity.AppIntegrityManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAppOpsManager",
+      "targets": [
+        {
+          "name": "android.app.AppOpsManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAppTask",
+      "targets": [
+        {
+          "name": "android.app.ActivityManager$AppTask",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAppWidgetHost",
+      "targets": [
+        {
+          "name": "android.appwidget.AppWidgetHost",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAppWidgetHostView",
+      "targets": [
+        {
+          "name": "android.appwidget.AppWidgetHostView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAppWidgetManager",
+      "targets": [
+        {
+          "name": "android.appwidget.AppWidgetManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowApplication",
+      "targets": [
+        {
+          "name": "android.app.Application",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowApplicationExitInfo",
+      "targets": [
+        {
+          "name": "android.app.ApplicationExitInfo",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowApplicationPackageManager",
+      "targets": [
+        {
+          "name": "android.app.ApplicationPackageManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowArrayAdapter",
+      "targets": [
+        {
+          "name": "android.widget.ArrayAdapter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowArscApkAssets9",
+      "targets": [
+        {
+          "name": "android.content.res.ApkAssets",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowArscAssetInputStream",
+      "targets": [
+        {
+          "name": "android.content.res.AssetManager$AssetInputStream",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowArscAssetManager",
+      "targets": [
+        {
+          "name": "android.content.res.AssetManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowArscAssetManager10",
+      "targets": [
+        {
+          "name": "android.content.res.AssetManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowArscAssetManager14",
+      "targets": [
+        {
+          "name": "android.content.res.AssetManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowArscAssetManager9",
+      "targets": [
+        {
+          "name": "android.content.res.AssetManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowArscResourcesImpl",
+      "targets": [
+        {
+          "name": "android.content.res.ResourcesImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAsyncQueryHandler",
+      "targets": [
+        {
+          "name": "android.content.AsyncQueryHandler",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAsyncTask",
+      "targets": [
+        {
+          "name": "android.os.AsyncTask",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAsyncTaskLoader",
+      "targets": [
+        {
+          "name": "android.content.AsyncTaskLoader",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAudioEffect",
+      "targets": [
+        {
+          "name": "android.media.audiofx.AudioEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAudioManager",
+      "targets": [
+        {
+          "name": "android.media.AudioManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAudioRecord",
+      "targets": [
+        {
+          "name": "android.media.AudioRecord",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAudioSystem",
+      "targets": [
+        {
+          "name": "android.media.AudioSystem",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAudioTrack",
+      "targets": [
+        {
+          "name": "android.media.AudioTrack",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowAutofillManager",
+      "targets": [
+        {
+          "name": "android.view.autofill.AutofillManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBackdropFrameRenderer",
+      "targets": [
+        {
+          "name": "com.android.internal.policy.BackdropFrameRenderer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBackgroundThread",
+      "targets": [
+        {
+          "name": "com.android.internal.os.BackgroundThread",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBackupDataInput",
+      "targets": [
+        {
+          "name": "android.app.backup.BackupDataInput",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBackupDataOutput",
+      "targets": [
+        {
+          "name": "android.app.backup.BackupDataOutput",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBackupManager",
+      "targets": [
+        {
+          "name": "android.app.backup.BackupManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBaseAdapter",
+      "targets": [
+        {
+          "name": "android.widget.BaseAdapter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBasicTagTechnology",
+      "targets": [
+        {
+          "name": "android.nfc.tech.BasicTagTechnology",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBatteryManager",
+      "targets": [
+        {
+          "name": "android.os.BatteryManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBinder",
+      "targets": [
+        {
+          "name": "android.os.Binder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBiometricManager",
+      "targets": [
+        {
+          "name": "android.hardware.biometrics.BiometricManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBitmap",
+      "targets": [
+        {
+          "name": "android.graphics.Bitmap",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBitmapDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.BitmapDrawable",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBitmapFactory",
+      "targets": [
+        {
+          "name": "android.graphics.BitmapFactory",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBitmapRegionDecoder",
+      "targets": [
+        {
+          "name": "android.graphics.BitmapRegionDecoder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBlockGuardOs",
+      "targets": [
+        {
+          "name": "libcore.io.BlockGuardOs",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothA2dp",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothA2dp",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothAdapter",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothAdapter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothDevice",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothDevice",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothFrameworkInitializer",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothFrameworkInitializer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothGatt",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothGatt",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothGattServer",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothGattServer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothHeadset",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothHeadset",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothLeAdvertiser",
+      "targets": [
+        {
+          "name": "android.bluetooth.le.BluetoothLeAdvertiser",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothLeBroadcast",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothLeBroadcast",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothLeScanner",
+      "targets": [
+        {
+          "name": "android.bluetooth.le.BluetoothLeScanner",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothManager",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothServerSocket",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothServerSocket",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBluetoothSocket",
+      "targets": [
+        {
+          "name": "android.bluetooth.BluetoothSocket",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBroadcastPendingResult",
+      "targets": [
+        {
+          "name": "android.content.BroadcastReceiver$PendingResult",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBroadcastReceiver",
+      "targets": [
+        {
+          "name": "android.content.BroadcastReceiver",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBroadcastResponseStats",
+      "targets": [
+        {
+          "name": "android.app.usage.BroadcastResponseStats",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBugreportManager",
+      "targets": [
+        {
+          "name": "android.os.BugreportManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowBuild",
+      "targets": [
+        {
+          "name": "android.os.Build",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCall",
+      "targets": [
+        {
+          "name": "android.telecom.Call",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCall$ShadowRttCall",
+      "targets": [
+        {
+          "name": "android.telecom.Call$RttCall",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCallLogCalls",
+      "targets": [
+        {
+          "name": "android.provider.CallLog$Calls",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCallScreeningService",
+      "targets": [
+        {
+          "name": "android.telecom.CallScreeningService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCamcorderProfile",
+      "targets": [
+        {
+          "name": "android.media.CamcorderProfile",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCamera",
+      "targets": [
+        {
+          "name": "android.hardware.Camera",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCamera$ShadowParameters",
+      "targets": [
+        {
+          "name": "android.hardware.Camera$Parameters",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCameraCaptureSessionImpl",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.impl.CameraCaptureSessionImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCameraCharacteristics",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.CameraCharacteristics",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCameraDeviceImpl",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.impl.CameraDeviceImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCameraManager",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.CameraManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCameraManager$ShadowCameraManagerGlobal",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.CameraManager$CameraManagerGlobal",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCameraMetadataNative",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.impl.CameraMetadataNative",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCameraMetadataNativeR",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.impl.CameraMetadataNative",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCanvas",
+      "targets": [
+        {
+          "name": "android.graphics.Canvas",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCaptioningManager",
+      "targets": [
+        {
+          "name": "android.view.accessibility.CaptioningManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCaptureRequestBuilder",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.CaptureRequest$Builder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCaptureResult",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.CaptureResult",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCardEmulation",
+      "targets": [
+        {
+          "name": "android.nfc.cardemulation.CardEmulation",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCarrierConfigManager",
+      "targets": [
+        {
+          "name": "android.telephony.CarrierConfigManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowChangeReporter",
+      "targets": [
+        {
+          "name": "com.android.internal.compat.ChangeReporter",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowChoreographer",
+      "targets": [
+        {
+          "name": "android.view.Choreographer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowClipboardManager",
+      "targets": [
+        {
+          "name": "android.content.ClipboardManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCloseGuard",
+      "targets": [
+        {
+          "name": "dalvik.system.CloseGuard",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowColor",
+      "targets": [
+        {
+          "name": "android.graphics.Color",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowColorDisplayManager",
+      "targets": [
+        {
+          "name": "android.hardware.display.ColorDisplayManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowColorSpaceRgb",
+      "targets": [
+        {
+          "name": "android.graphics.ColorSpace$Rgb",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCompanionDeviceManager",
+      "targets": [
+        {
+          "name": "android.companion.CompanionDeviceManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCompatibility",
+      "targets": [
+        {
+          "name": "android.compat.Compatibility",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCompoundButton",
+      "targets": [
+        {
+          "name": "android.widget.CompoundButton",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowConnection",
+      "targets": [
+        {
+          "name": "android.telecom.Connection",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowConnectivityManager",
+      "targets": [
+        {
+          "name": "android.net.ConnectivityManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContentCaptureManager",
+      "targets": [
+        {
+          "name": "android.view.contentcapture.ContentCaptureManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContentProvider",
+      "targets": [
+        {
+          "name": "android.content.ContentProvider",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContentProviderClient",
+      "targets": [
+        {
+          "name": "android.content.ContentProviderClient",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContentProviderOperation",
+      "targets": [
+        {
+          "name": "android.content.ContentProviderOperation",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContentProviderResult",
+      "targets": [
+        {
+          "name": "android.content.ContentProviderResult",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContentResolver",
+      "targets": [
+        {
+          "name": "android.content.ContentResolver",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContentUris",
+      "targets": [
+        {
+          "name": "android.content.ContentUris",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContextHubClient",
+      "targets": [
+        {
+          "name": "android.hardware.location.ContextHubClient",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContextHubManager",
+      "targets": [
+        {
+          "name": "android.hardware.location.ContextHubManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContextImpl",
+      "targets": [
+        {
+          "name": "android.app.ContextImpl",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContextThemeWrapper",
+      "targets": [
+        {
+          "name": "android.view.ContextThemeWrapper",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowContextWrapper",
+      "targets": [
+        {
+          "name": "android.content.ContextWrapper",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCookieManager",
+      "targets": [
+        {
+          "name": "android.webkit.CookieManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCookieSyncManager",
+      "targets": [
+        {
+          "name": "android.webkit.CookieSyncManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCountDownTimer",
+      "targets": [
+        {
+          "name": "android.os.CountDownTimer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCrossProfileApps",
+      "targets": [
+        {
+          "name": "android.content.pm.CrossProfileApps",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCryptoObject",
+      "targets": [
+        {
+          "name": "android.hardware.biometrics.CryptoObject",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCursorWindow",
+      "targets": [
+        {
+          "name": "android.database.CursorWindow",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowCursorWrapper",
+      "targets": [
+        {
+          "name": "android.database.CursorWrapper",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDateIntervalFormat",
+      "targets": [
+        {
+          "name": "libcore.icu.DateIntervalFormat",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDatePickerDialog",
+      "targets": [
+        {
+          "name": "android.app.DatePickerDialog",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDateUtils",
+      "targets": [
+        {
+          "name": "android.text.format.DateUtils",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDebug",
+      "targets": [
+        {
+          "name": "android.os.Debug",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDeviceConfig",
+      "targets": [
+        {
+          "name": "android.provider.DeviceConfig",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDevicePolicyManager",
+      "targets": [
+        {
+          "name": "android.app.admin.DevicePolicyManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDevicePolicyResourcesManager",
+      "targets": [
+        {
+          "name": "android.app.admin.DevicePolicyResourcesManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDexFile",
+      "targets": [
+        {
+          "name": "dalvik.system.DexFile",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDialog",
+      "targets": [
+        {
+          "name": "android.app.Dialog",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDiscoverySession",
+      "targets": [
+        {
+          "name": "android.net.wifi.aware.DiscoverySession",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDisplay",
+      "targets": [
+        {
+          "name": "android.view.Display",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDisplayEventReceiver",
+      "targets": [
+        {
+          "name": "android.view.DisplayEventReceiver",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDisplayHashManager",
+      "targets": [
+        {
+          "name": "android.view.displayhash.DisplayHashManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDisplayListCanvas",
+      "targets": [
+        {
+          "name": "android.view.DisplayListCanvas",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDisplayManager",
+      "targets": [
+        {
+          "name": "android.hardware.display.DisplayManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDisplayManagerGlobal",
+      "targets": [
+        {
+          "name": "android.hardware.display.DisplayManagerGlobal",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDistanceMeasurementManager",
+      "targets": [
+        {
+          "name": "android.bluetooth.le.DistanceMeasurementManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDownloadManager",
+      "targets": [
+        {
+          "name": "android.app.DownloadManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDownloadManager$ShadowQuery",
+      "targets": [
+        {
+          "name": "android.app.DownloadManager$Query",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDownloadManager$ShadowRequest",
+      "targets": [
+        {
+          "name": "android.app.DownloadManager$Request",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.Drawable",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDropBoxManager",
+      "targets": [
+        {
+          "name": "android.os.DropBoxManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowDynamicsProcessing",
+      "targets": [
+        {
+          "name": "android.media.audiofx.DynamicsProcessing",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowEGL14",
+      "targets": [
+        {
+          "name": "android.opengl.EGL14",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowEdgeEffect",
+      "targets": [
+        {
+          "name": "android.widget.EdgeEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowEnvironment",
+      "targets": [
+        {
+          "name": "android.os.Environment",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowEnvironment$ShadowUserEnvironment",
+      "targets": [
+        {
+          "name": "android.os.Environment$UserEnvironment",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowEuiccManager",
+      "targets": [
+        {
+          "name": "android.telephony.euicc.EuiccManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowEventLog",
+      "targets": [
+        {
+          "name": "android.util.EventLog",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowEventLog$ShadowEvent",
+      "targets": [
+        {
+          "name": "android.util.EventLog$Event",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFileIntegrityManager",
+      "targets": [
+        {
+          "name": "android.security.FileIntegrityManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFileObserver",
+      "targets": [
+        {
+          "name": "android.os.FileObserver",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFileUtils",
+      "targets": [
+        {
+          "name": "android.os.FileUtils",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFilter",
+      "targets": [
+        {
+          "name": "android.widget.Filter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFingerprintManager",
+      "targets": [
+        {
+          "name": "android.hardware.fingerprint.FingerprintManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFloatMath",
+      "targets": [
+        {
+          "name": "android.util.FloatMath",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFont",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.Font",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFontBuilder",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.Font$Builder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFontFamily",
+      "targets": [
+        {
+          "name": "android.graphics.FontFamily",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFontsContract",
+      "targets": [
+        {
+          "name": "android.provider.FontsContract",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFontsFontFamily",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.FontFamily",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowFontsFontFamily$ShadowFontsFontFamilyBuilder",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.FontFamily$Builder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowGLES20",
+      "targets": [
+        {
+          "name": "android.opengl.GLES20",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowGLSurfaceView",
+      "targets": [
+        {
+          "name": "android.opengl.GLSurfaceView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowGainmap",
+      "targets": [
+        {
+          "name": "android.graphics.Gainmap",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowGeocoder",
+      "targets": [
+        {
+          "name": "android.location.Geocoder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowGestureDetector",
+      "targets": [
+        {
+          "name": "android.view.GestureDetector",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowGradientDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.GradientDrawable",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowHardwareBuffer",
+      "targets": [
+        {
+          "name": "android.hardware.HardwareBuffer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowHardwareRenderer",
+      "targets": [
+        {
+          "name": "android.graphics.HardwareRenderer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowHidlSupport",
+      "targets": [
+        {
+          "name": "android.os.HidlSupport",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowHttpResponseCache",
+      "targets": [
+        {
+          "name": "android.net.http.HttpResponseCache",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowIAppOpsService$ShadowStub",
+      "targets": [
+        {
+          "name": "com.android.internal.app.IAppOpsService$Stub",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowICU",
+      "targets": [
+        {
+          "name": "libcore.icu.ICU",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowIcon",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.Icon",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowImageDecoder",
+      "targets": [
+        {
+          "name": "android.graphics.ImageDecoder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowImageReader",
+      "targets": [
+        {
+          "name": "android.media.ImageReader",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowImageReader$ShadowSurfaceImage",
+      "targets": [
+        {
+          "name": "android.media.ImageReader$SurfaceImage",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowImeTracingClientImpl",
+      "targets": [
+        {
+          "name": "android.util.imetracing.ImeTracingClientImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowImsMmTelManager",
+      "targets": [
+        {
+          "name": "android.telephony.ims.ImsMmTelManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInCallAdapter",
+      "targets": [
+        {
+          "name": "android.telecom.InCallAdapter",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInCallService",
+      "targets": [
+        {
+          "name": "android.telecom.InCallService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowIncidentManager",
+      "targets": [
+        {
+          "name": "android.os.IncidentManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInetAddressUtils",
+      "targets": [
+        {
+          "name": "libcore.net.InetAddressUtils",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInputDevice",
+      "targets": [
+        {
+          "name": "android.view.InputDevice",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInputEvent",
+      "targets": [
+        {
+          "name": "android.view.InputEvent",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInputEventReceiver",
+      "targets": [
+        {
+          "name": "android.view.InputEventReceiver",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInputManager",
+      "targets": [
+        {
+          "name": "android.hardware.input.InputManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInputManagerGlobal",
+      "targets": [
+        {
+          "name": "android.hardware.input.InputManagerGlobal",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInputMethodManager",
+      "targets": [
+        {
+          "name": "android.view.inputmethod.InputMethodManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInsetsController",
+      "targets": [
+        {
+          "name": "android.view.InsetsController",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowInstrumentation",
+      "targets": [
+        {
+          "name": "android.app.Instrumentation",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowIntent",
+      "targets": [
+        {
+          "name": "android.content.Intent",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowIntentService",
+      "targets": [
+        {
+          "name": "android.app.IntentService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowIoUtils",
+      "targets": [
+        {
+          "name": "libcore.io.IoUtils",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowIsoDep",
+      "targets": [
+        {
+          "name": "android.nfc.tech.IsoDep",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowJobScheduler",
+      "targets": [
+        {
+          "name": "android.app.job.JobScheduler",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowJobScheduler$ShadowJobSchedulerImpl",
+      "targets": [
+        {
+          "name": "android.app.JobSchedulerImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowJobService",
+      "targets": [
+        {
+          "name": "android.app.job.JobService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowJsPromptResult",
+      "targets": [
+        {
+          "name": "android.webkit.JsPromptResult",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowJsResult",
+      "targets": [
+        {
+          "name": "android.webkit.JsResult",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowKeyCharacterMap",
+      "targets": [
+        {
+          "name": "android.view.KeyCharacterMap",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowKeyEvent",
+      "targets": [
+        {
+          "name": "android.view.KeyEvent",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowKeyguardManager",
+      "targets": [
+        {
+          "name": "android.app.KeyguardManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowKeyguardManager$ShadowKeyguardLock",
+      "targets": [
+        {
+          "name": "android.app.KeyguardManager$KeyguardLock",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLauncherApps",
+      "targets": [
+        {
+          "name": "android.content.pm.LauncherApps",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyAsyncTask",
+      "targets": [
+        {
+          "name": "android.os.AsyncTask",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyAsyncTaskLoader",
+      "targets": [
+        {
+          "name": "android.content.AsyncTaskLoader",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyBitmap",
+      "targets": [
+        {
+          "name": "android.graphics.Bitmap",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyCanvas",
+      "targets": [
+        {
+          "name": "android.graphics.Canvas",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyChoreographer",
+      "targets": [
+        {
+          "name": "android.view.Choreographer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyCursorWindow",
+      "targets": [
+        {
+          "name": "android.database.CursorWindow",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyLooper",
+      "targets": [
+        {
+          "name": "android.os.Looper",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyMatrix",
+      "targets": [
+        {
+          "name": "android.graphics.Matrix",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyMessage",
+      "targets": [
+        {
+          "name": "android.os.Message",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyMessageQueue",
+      "targets": [
+        {
+          "name": "android.os.MessageQueue",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyPath",
+      "targets": [
+        {
+          "name": "android.graphics.Path",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacySQLiteConnection",
+      "targets": [
+        {
+          "name": "android.database.sqlite.SQLiteConnection",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacySystemClock",
+      "targets": [
+        {
+          "name": "android.os.SystemClock",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyTypeface",
+      "targets": [
+        {
+          "name": "android.graphics.Typeface",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLegacyTypeface$ShadowBuilder",
+      "targets": [
+        {
+          "name": "android.graphics.Typeface$Builder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLineBreaker",
+      "targets": [
+        {
+          "name": "android.graphics.text.LineBreaker",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLinearLayout",
+      "targets": [
+        {
+          "name": "android.widget.LinearLayout",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLinkMovementMethod",
+      "targets": [
+        {
+          "name": "android.text.method.LinkMovementMethod",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLinux",
+      "targets": [
+        {
+          "name": "libcore.io.Linux",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowListPopupWindow",
+      "targets": [
+        {
+          "name": "android.widget.ListPopupWindow",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowListView",
+      "targets": [
+        {
+          "name": "android.widget.ListView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLoadedApk",
+      "targets": [
+        {
+          "name": "android.app.LoadedApk",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLocaleData",
+      "targets": [
+        {
+          "name": "libcore.icu.LocaleData",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLocaleList",
+      "targets": [
+        {
+          "name": "android.os.LocaleList",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLocaleManager",
+      "targets": [
+        {
+          "name": "android.app.LocaleManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLocationManager",
+      "targets": [
+        {
+          "name": "android.location.LocationManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLog",
+      "targets": [
+        {
+          "name": "android.util.Log",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowLooper",
+      "targets": [
+        {
+          "name": "android.os.Looper",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMagnificationController",
+      "targets": [
+        {
+          "name": "android.accessibilityservice.AccessibilityService$MagnificationController",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMatrix",
+      "targets": [
+        {
+          "name": "android.graphics.Matrix",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMeasuredParagraph",
+      "targets": [
+        {
+          "name": "android.text.MeasuredParagraph",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMeasuredTextBuilder",
+      "targets": [
+        {
+          "name": "android.graphics.text.MeasuredText$Builder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaActionSound",
+      "targets": [
+        {
+          "name": "android.media.MediaActionSound",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaCodec",
+      "targets": [
+        {
+          "name": "android.media.MediaCodec",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaCodec$ShadowCodecBuffer",
+      "targets": [
+        {
+          "name": "android.media.MediaCodec$BufferMap$CodecBuffer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaCodecList",
+      "targets": [
+        {
+          "name": "android.media.MediaCodecList",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaController",
+      "targets": [
+        {
+          "name": "android.media.session.MediaController",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaExtractor",
+      "targets": [
+        {
+          "name": "android.media.MediaExtractor",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaMetadataRetriever",
+      "targets": [
+        {
+          "name": "android.media.MediaMetadataRetriever",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaMuxer",
+      "targets": [
+        {
+          "name": "android.media.MediaMuxer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaPlayer",
+      "targets": [
+        {
+          "name": "android.media.MediaPlayer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaRecorder",
+      "targets": [
+        {
+          "name": "android.media.MediaRecorder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaRouter",
+      "targets": [
+        {
+          "name": "android.media.MediaRouter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaScannerConnection",
+      "targets": [
+        {
+          "name": "android.media.MediaScannerConnection",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaSession",
+      "targets": [
+        {
+          "name": "android.media.session.MediaSession",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaSessionManager",
+      "targets": [
+        {
+          "name": "android.media.session.MediaSessionManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaStore",
+      "targets": [
+        {
+          "name": "android.provider.MediaStore",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaStore$ShadowImages",
+      "targets": [
+        {
+          "name": "android.provider.MediaStore$Images",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaStore$ShadowImages$ShadowMedia",
+      "targets": [
+        {
+          "name": "android.provider.MediaStore$Images$Media",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaStore$ShadowImages$ShadowThumbnails",
+      "targets": [
+        {
+          "name": "android.provider.MediaStore$Images$Thumbnails",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaStore$ShadowVideo",
+      "targets": [
+        {
+          "name": "android.provider.MediaStore$Video",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMediaStore$ShadowVideo$ShadowThumbnails",
+      "targets": [
+        {
+          "name": "android.provider.MediaStore$Video$Thumbnails",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMemoryMappedFile",
+      "targets": [
+        {
+          "name": "libcore.io.MemoryMappedFile",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMemoryMappedFileS",
+      "targets": [
+        {
+          "name": "com.android.i18n.timezone.internal.MemoryMappedFile",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMessage",
+      "targets": [
+        {
+          "name": "android.os.Message",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMessageQueue",
+      "targets": [
+        {
+          "name": "android.os.MessageQueue",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMessenger",
+      "targets": [
+        {
+          "name": "android.os.Messenger",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMimeTypeMap",
+      "targets": [
+        {
+          "name": "android.webkit.MimeTypeMap",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowMotionEvent",
+      "targets": [
+        {
+          "name": "android.view.MotionEvent",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeAllocationRegistry",
+      "targets": [
+        {
+          "name": "libcore.util.NativeAllocationRegistry",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeAnimatedImageDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.AnimatedImageDrawable",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeAnimatedVectorDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.AnimatedVectorDrawable",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeApkAssets",
+      "targets": [
+        {
+          "name": "android.content.res.ApkAssets",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeAssetManager",
+      "targets": [
+        {
+          "name": "android.content.res.AssetManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeBaseCanvas",
+      "targets": [
+        {
+          "name": "android.graphics.BaseCanvas",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeBaseRecordingCanvas",
+      "targets": [
+        {
+          "name": "android.graphics.BaseRecordingCanvas",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeBitmap",
+      "targets": [
+        {
+          "name": "android.graphics.Bitmap",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeBitmapDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.BitmapDrawable",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeBitmapFactory",
+      "targets": [
+        {
+          "name": "android.graphics.BitmapFactory",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeBitmapShader",
+      "targets": [
+        {
+          "name": "android.graphics.BitmapShader",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeBlendModeColorFilter",
+      "targets": [
+        {
+          "name": "android.graphics.BlendModeColorFilter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeBlurMaskFilter",
+      "targets": [
+        {
+          "name": "android.graphics.BlurMaskFilter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeCanvas",
+      "targets": [
+        {
+          "name": "android.graphics.Canvas",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeCanvasProperty",
+      "targets": [
+        {
+          "name": "android.graphics.CanvasProperty",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeColor",
+      "targets": [
+        {
+          "name": "android.graphics.Color",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeColorFilter",
+      "targets": [
+        {
+          "name": "android.graphics.ColorFilter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeColorMatrixColorFilter",
+      "targets": [
+        {
+          "name": "android.graphics.ColorMatrixColorFilter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeColorSpaceRgb",
+      "targets": [
+        {
+          "name": "android.graphics.ColorSpace$Rgb",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeColorSpaceRgb$ShadowNative",
+      "targets": [
+        {
+          "name": "android.graphics.ColorSpace$Rgb$Native",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeComposePathEffect",
+      "targets": [
+        {
+          "name": "android.graphics.ComposePathEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeComposeShader",
+      "targets": [
+        {
+          "name": "android.graphics.ComposeShader",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeCornerPathEffect",
+      "targets": [
+        {
+          "name": "android.graphics.CornerPathEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeCursorWindow",
+      "targets": [
+        {
+          "name": "android.database.CursorWindow",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeDashPathEffect",
+      "targets": [
+        {
+          "name": "android.graphics.DashPathEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeDiscretePathEffect",
+      "targets": [
+        {
+          "name": "android.graphics.DiscretePathEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeDisplayListCanvas",
+      "targets": [
+        {
+          "name": "android.view.DisplayListCanvas",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeEmbossMaskFilter",
+      "targets": [
+        {
+          "name": "android.graphics.EmbossMaskFilter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeFont",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.Font",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeFont$ShadowNativeFontBuilder",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.Font$Builder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeFontFamily",
+      "targets": [
+        {
+          "name": "android.graphics.FontFamily",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeFontFileUtil",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.FontFileUtil",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeFontsFontFamily",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.FontFamily",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeFontsFontFamily$ShadowNativeFontFamilyBuilder",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.FontFamily$Builder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeHardwareRenderer",
+      "targets": [
+        {
+          "name": "android.graphics.HardwareRenderer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeHardwareRendererObserver",
+      "targets": [
+        {
+          "name": "android.graphics.HardwareRendererObserver",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeImageDecoder",
+      "targets": [
+        {
+          "name": "android.graphics.ImageDecoder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeImageReader",
+      "targets": [
+        {
+          "name": "android.media.ImageReader",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeImageReaderSurfaceImage",
+      "targets": [
+        {
+          "name": "android.media.ImageReader$SurfaceImage",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeInterpolator",
+      "targets": [
+        {
+          "name": "android.graphics.Interpolator",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeLightingColorFilter",
+      "targets": [
+        {
+          "name": "android.graphics.LightingColorFilter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeLineBreaker",
+      "targets": [
+        {
+          "name": "android.graphics.text.LineBreaker",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeLinearGradient",
+      "targets": [
+        {
+          "name": "android.graphics.LinearGradient",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeMaskFilter",
+      "targets": [
+        {
+          "name": "android.graphics.MaskFilter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeMatrix",
+      "targets": [
+        {
+          "name": "android.graphics.Matrix",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeMatrix$ShadowExtraNatives",
+      "targets": [
+        {
+          "name": "android.graphics.Matrix$ExtraNatives",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeMeasuredParagraph",
+      "targets": [
+        {
+          "name": "android.text.MeasuredParagraph",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeMeasuredText",
+      "targets": [
+        {
+          "name": "android.graphics.text.MeasuredText",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeMeasuredText$ShadowNativeMeasuredTextBuilder",
+      "targets": [
+        {
+          "name": "android.graphics.text.MeasuredText$Builder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeNativeInterpolatorFactory",
+      "targets": [
+        {
+          "name": "android.graphics.animation.NativeInterpolatorFactory",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeNinePatch",
+      "targets": [
+        {
+          "name": "android.graphics.NinePatch",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePaint",
+      "targets": [
+        {
+          "name": "android.graphics.Paint",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePath",
+      "targets": [
+        {
+          "name": "android.graphics.Path",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePathDashPathEffect",
+      "targets": [
+        {
+          "name": "android.graphics.PathDashPathEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePathEffect",
+      "targets": [
+        {
+          "name": "android.graphics.PathEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePathIterator",
+      "targets": [
+        {
+          "name": "android.graphics.PathIterator",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePathMeasure",
+      "targets": [
+        {
+          "name": "android.graphics.PathMeasure",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePathParser",
+      "targets": [
+        {
+          "name": "android.util.PathParser",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePicture",
+      "targets": [
+        {
+          "name": "android.graphics.Picture",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePluralRules",
+      "targets": [
+        {
+          "name": "libcore.icu.NativePluralRules",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePorterDuffColorFilter",
+      "targets": [
+        {
+          "name": "android.graphics.PorterDuffColorFilter",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePositionedGlyphs",
+      "targets": [
+        {
+          "name": "android.graphics.text.PositionedGlyphs",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativePropertyValuesHolder",
+      "targets": [
+        {
+          "name": "android.animation.PropertyValuesHolder",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRadialGradient",
+      "targets": [
+        {
+          "name": "android.graphics.RadialGradient",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRecordingCanvas",
+      "targets": [
+        {
+          "name": "android.graphics.RecordingCanvas",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRecordingCanvasOP",
+      "targets": [
+        {
+          "name": "android.view.RecordingCanvas",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRegion",
+      "targets": [
+        {
+          "name": "android.graphics.Region",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRegionIterator",
+      "targets": [
+        {
+          "name": "android.graphics.RegionIterator",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRenderEffect",
+      "targets": [
+        {
+          "name": "android.graphics.RenderEffect",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRenderNode",
+      "targets": [
+        {
+          "name": "android.graphics.RenderNode",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRenderNodeAnimator",
+      "targets": [
+        {
+          "name": "android.graphics.animation.RenderNodeAnimator",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRenderNodeAnimatorQ",
+      "targets": [
+        {
+          "name": "android.view.RenderNodeAnimator",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRenderNodeOP",
+      "targets": [
+        {
+          "name": "android.view.RenderNode",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeRuntimeShader",
+      "targets": [
+        {
+          "name": "android.graphics.RuntimeShader",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeSQLiteConnection",
+      "targets": [
+        {
+          "name": "android.database.sqlite.SQLiteConnection",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeSQLiteRawStatement",
+      "targets": [
+        {
+          "name": "android.database.sqlite.SQLiteRawStatement",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeShader",
+      "targets": [
+        {
+          "name": "android.graphics.Shader",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeStaticLayout",
+      "targets": [
+        {
+          "name": "android.text.StaticLayout",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeStringBlock",
+      "targets": [
+        {
+          "name": "android.content.res.StringBlock",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeSumPathEffect",
+      "targets": [
+        {
+          "name": "android.graphics.SumPathEffect",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeSurface",
+      "targets": [
+        {
+          "name": "android.view.Surface",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeSweepGradient",
+      "targets": [
+        {
+          "name": "android.graphics.SweepGradient",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeSystemFonts",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.SystemFonts",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeTableMaskFilter",
+      "targets": [
+        {
+          "name": "android.graphics.TableMaskFilter",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeTextRunShaper",
+      "targets": [
+        {
+          "name": "android.graphics.text.TextRunShaper",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeThreadedRenderer",
+      "targets": [
+        {
+          "name": "android.view.ThreadedRenderer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeTypeface",
+      "targets": [
+        {
+          "name": "android.graphics.Typeface",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeTypeface$ShadowNativeTypefaceBuilder",
+      "targets": [
+        {
+          "name": "android.graphics.Typeface$Builder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeVectorDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.VectorDrawable",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeVirtualRefBasePtr",
+      "targets": [
+        {
+          "name": "com.android.internal.util.VirtualRefBasePtr",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNativeXmlBlock",
+      "targets": [
+        {
+          "name": "android.content.res.XmlBlock",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNetwork",
+      "targets": [
+        {
+          "name": "android.net.Network",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNetworkCapabilities",
+      "targets": [
+        {
+          "name": "android.net.NetworkCapabilities",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNetworkInfo",
+      "targets": [
+        {
+          "name": "android.net.NetworkInfo",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNetworkScoreManager",
+      "targets": [
+        {
+          "name": "android.net.NetworkScoreManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNfcAdapter",
+      "targets": [
+        {
+          "name": "android.nfc.NfcAdapter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNfcFrameworkInitializer",
+      "targets": [
+        {
+          "name": "android.nfc.NfcFrameworkInitializer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNinePatch",
+      "targets": [
+        {
+          "name": "android.graphics.NinePatch",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNoopNativeAllocationRegistry",
+      "targets": [
+        {
+          "name": "libcore.util.NativeAllocationRegistry",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNotification",
+      "targets": [
+        {
+          "name": "android.app.Notification",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNotificationListenerService",
+      "targets": [
+        {
+          "name": "android.service.notification.NotificationListenerService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNotificationManager",
+      "targets": [
+        {
+          "name": "android.app.NotificationManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNsdManager",
+      "targets": [
+        {
+          "name": "android.net.nsd.NsdManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowNumberPicker",
+      "targets": [
+        {
+          "name": "android.widget.NumberPicker",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowOpenGLMatrix",
+      "targets": [
+        {
+          "name": "android.opengl.Matrix",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowOs",
+      "targets": [
+        {
+          "name": "android.system.Os",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowOsConstants",
+      "targets": [
+        {
+          "name": "android.system.OsConstants",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowOverlayConfig",
+      "targets": [
+        {
+          "name": "com.android.internal.content.om.OverlayConfig",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowOverlayManager",
+      "targets": [
+        {
+          "name": "android.content.om.OverlayManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPackageBackwardCompatibility",
+      "targets": [
+        {
+          "name": "android.content.pm.PackageBackwardCompatibility",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPackageInstaller",
+      "targets": [
+        {
+          "name": "android.content.pm.PackageInstaller",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPackageInstaller$ShadowSession",
+      "targets": [
+        {
+          "name": "android.content.pm.PackageInstaller$Session",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPackageInstaller$ShadowSessionInfo",
+      "targets": [
+        {
+          "name": "android.content.pm.PackageInstaller$SessionInfo",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPackageManager",
+      "targets": [
+        {
+          "name": "android.content.pm.PackageManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPackageParser",
+      "targets": [
+        {
+          "name": "android.content.pm.PackageParser",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPaint",
+      "targets": [
+        {
+          "name": "android.graphics.Paint",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPaintDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.PaintDrawable",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowParcel",
+      "targets": [
+        {
+          "name": "android.os.Parcel",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowParcelFileDescriptor",
+      "targets": [
+        {
+          "name": "android.os.ParcelFileDescriptor",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPath",
+      "targets": [
+        {
+          "name": "android.graphics.Path",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPathIterator",
+      "targets": [
+        {
+          "name": "android.graphics.PathIterator",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPathMeasure",
+      "targets": [
+        {
+          "name": "android.graphics.PathMeasure",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPathParser",
+      "targets": [
+        {
+          "name": "android.util.PathParser",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPausedAsyncTask",
+      "targets": [
+        {
+          "name": "android.os.AsyncTask",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPausedAsyncTaskLoader",
+      "targets": [
+        {
+          "name": "android.content.AsyncTaskLoader",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPausedChoreographer",
+      "targets": [
+        {
+          "name": "android.view.Choreographer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPausedLooper",
+      "targets": [
+        {
+          "name": "android.os.Looper",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPausedMessage",
+      "targets": [
+        {
+          "name": "android.os.Message",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPausedMessageQueue",
+      "targets": [
+        {
+          "name": "android.os.MessageQueue",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPausedSystemClock",
+      "targets": [
+        {
+          "name": "android.os.SystemClock",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPeerHandle",
+      "targets": [
+        {
+          "name": "android.net.wifi.aware.PeerHandle",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPendingIntent",
+      "targets": [
+        {
+          "name": "android.app.PendingIntent",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPermissionControllerManager",
+      "targets": [
+        {
+          "name": "android.permission.PermissionControllerManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPhone",
+      "targets": [
+        {
+          "name": "android.telecom.Phone",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPhoneWindow",
+      "targets": [
+        {
+          "name": "com.android.internal.policy.PhoneWindow",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPhoneWindowFor22",
+      "targets": [
+        {
+          "name": "com.android.internal.policy.impl.PhoneWindow",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPicture",
+      "targets": [
+        {
+          "name": "android.graphics.Picture",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPixelCopy",
+      "targets": [
+        {
+          "name": "android.view.PixelCopy",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPixelCopy$ShadowPixelCopyRequestBuilder",
+      "targets": [
+        {
+          "name": "android.view.PixelCopy$Request$Builder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPlayerBase",
+      "targets": [
+        {
+          "name": "android.media.PlayerBase",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPolicyManager",
+      "targets": [
+        {
+          "name": "com.android.internal.policy.PolicyManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPopupMenu",
+      "targets": [
+        {
+          "name": "android.widget.PopupMenu",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPopupWindow",
+      "targets": [
+        {
+          "name": "android.widget.PopupWindow",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPorterDuffColorFilter",
+      "targets": [
+        {
+          "name": "android.graphics.PorterDuffColorFilter",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPosix",
+      "targets": [
+        {
+          "name": "libcore.io.Posix",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPowerManager",
+      "targets": [
+        {
+          "name": "android.os.PowerManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPowerManager$ShadowLowPowerStandbyPortsLock",
+      "targets": [
+        {
+          "name": "android.os.PowerManager$LowPowerStandbyPortsLock",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPowerManager$ShadowWakeLock",
+      "targets": [
+        {
+          "name": "android.os.PowerManager$WakeLock",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPrecomputedText",
+      "targets": [
+        {
+          "name": "android.text.PrecomputedText",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPreference",
+      "targets": [
+        {
+          "name": "android.preference.Preference",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowProcess",
+      "targets": [
+        {
+          "name": "android.os.Process",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowProcessInitializer",
+      "targets": [
+        {
+          "name": "android.view.ThreadedRenderer$ProcessInitializer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowProgressDialog",
+      "targets": [
+        {
+          "name": "android.app.ProgressDialog",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPropertyValuesHolder",
+      "targets": [
+        {
+          "name": "android.animation.PropertyValuesHolder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowPublicFormatUtils",
+      "targets": [
+        {
+          "name": "android.media.PublicFormatUtils",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowQueuedWork",
+      "targets": [
+        {
+          "name": "android.app.QueuedWork",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowQuickAccessWalletService",
+      "targets": [
+        {
+          "name": "android.service.quickaccesswallet.QuickAccessWalletService",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRangingResult",
+      "targets": [
+        {
+          "name": "android.net.wifi.rtt.RangingResult",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRangingSession",
+      "targets": [
+        {
+          "name": "android.uwb.RangingSession",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRanking",
+      "targets": [
+        {
+          "name": "android.service.notification.NotificationListenerService$Ranking",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRcsUceAdapter",
+      "targets": [
+        {
+          "name": "android.telephony.ims.RcsUceAdapter",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRecordingCanvas",
+      "targets": [
+        {
+          "name": "android.graphics.RecordingCanvas",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRegion",
+      "targets": [
+        {
+          "name": "android.graphics.Region",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRemoteCallbackList",
+      "targets": [
+        {
+          "name": "android.os.RemoteCallbackList",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRenderNode",
+      "targets": [
+        {
+          "name": "android.view.RenderNode",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRenderNodeAnimator",
+      "targets": [
+        {
+          "name": "android.view.RenderNodeAnimator",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRenderNodeAnimatorR",
+      "targets": [
+        {
+          "name": "android.graphics.animation.RenderNodeAnimator",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRenderNodeQ",
+      "targets": [
+        {
+          "name": "android.graphics.RenderNode",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowResources",
+      "targets": [
+        {
+          "name": "android.content.res.Resources",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowResources$ShadowNotFoundException",
+      "targets": [
+        {
+          "name": "android.content.res.Resources$NotFoundException",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowResourcesManager",
+      "targets": [
+        {
+          "name": "android.app.ResourcesManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRestrictionsManager",
+      "targets": [
+        {
+          "name": "android.content.RestrictionsManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowResultReceiver",
+      "targets": [
+        {
+          "name": "android.os.ResultReceiver",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRingtoneManager",
+      "targets": [
+        {
+          "name": "android.media.RingtoneManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRoleControllerManager",
+      "targets": [
+        {
+          "name": "android.app.role.RoleControllerManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRoleManager",
+      "targets": [
+        {
+          "name": "android.app.role.RoleManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRollbackManager",
+      "targets": [
+        {
+          "name": "android.content.rollback.RollbackManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRotationWatcher",
+      "targets": [
+        {
+          "name": "com.android.internal.policy.PhoneWindow$RotationWatcher",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowRotationWatcherFor22",
+      "targets": [
+        {
+          "name": "com.android.internal.policy.impl.PhoneWindow$RotationWatcher",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSQLiteConnection",
+      "targets": [
+        {
+          "name": "android.database.sqlite.SQLiteConnection",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSQLiteOpenHelper",
+      "targets": [
+        {
+          "name": "android.database.sqlite.SQLiteOpenHelper",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSafetyCenterManager",
+      "targets": [
+        {
+          "name": "android.safetycenter.SafetyCenterManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowScaleGestureDetector",
+      "targets": [
+        {
+          "name": "android.view.ScaleGestureDetector",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowScrollView",
+      "targets": [
+        {
+          "name": "android.widget.ScrollView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSearchManager",
+      "targets": [
+        {
+          "name": "android.app.SearchManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSecureElementService",
+      "targets": [
+        {
+          "name": "android.se.omapi.ISecureElementService$Stub",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSeekBar",
+      "targets": [
+        {
+          "name": "android.widget.SeekBar",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSensor",
+      "targets": [
+        {
+          "name": "android.hardware.Sensor",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSensorManager",
+      "targets": [
+        {
+          "name": "android.hardware.SensorManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowService",
+      "targets": [
+        {
+          "name": "android.app.Service",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowServiceManager",
+      "targets": [
+        {
+          "name": "android.os.ServiceManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSettings",
+      "targets": [
+        {
+          "name": "android.provider.Settings",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSettings$ShadowConfig",
+      "targets": [
+        {
+          "name": "android.provider.Settings$Config",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSettings$ShadowGlobal",
+      "targets": [
+        {
+          "name": "android.provider.Settings$Global",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSettings$ShadowSecure",
+      "targets": [
+        {
+          "name": "android.provider.Settings$Secure",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSettings$ShadowSystem",
+      "targets": [
+        {
+          "name": "android.provider.Settings$System",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSharedMemory",
+      "targets": [
+        {
+          "name": "android.os.SharedMemory",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSharedPreferences$ShadowSharedPreferencesEditorImpl",
+      "targets": [
+        {
+          "name": "android.app.SharedPreferencesImpl$EditorImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowShortcutManager",
+      "targets": [
+        {
+          "name": "android.content.pm.ShortcutManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSigningInfo",
+      "targets": [
+        {
+          "name": "android.content.pm.SigningInfo",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSliceManager",
+      "targets": [
+        {
+          "name": "android.app.slice.SliceManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSmsManager",
+      "targets": [
+        {
+          "name": "android.telephony.SmsManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSocketTagger",
+      "targets": [
+        {
+          "name": "dalvik.system.SocketTagger",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSoftKeyboardController",
+      "targets": [
+        {
+          "name": "android.accessibilityservice.AccessibilityService$SoftKeyboardController",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSoundPool",
+      "targets": [
+        {
+          "name": "android.media.SoundPool",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSoundTriggerManager",
+      "targets": [
+        {
+          "name": "android.media.soundtrigger.SoundTriggerManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSpeechRecognizer",
+      "targets": [
+        {
+          "name": "android.speech.SpeechRecognizer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSpeechRecognizerImpl",
+      "targets": [
+        {
+          "name": "android.speech.SpeechRecognizerImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSpeechRecognizerProxy",
+      "targets": [
+        {
+          "name": "android.speech.SpeechRecognizerProxy",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSpellChecker",
+      "targets": [
+        {
+          "name": "android.widget.SpellChecker",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSslErrorHandler",
+      "targets": [
+        {
+          "name": "android.webkit.SslErrorHandler",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStatFs",
+      "targets": [
+        {
+          "name": "android.os.StatFs",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStateListDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.StateListDrawable",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStaticLayout",
+      "targets": [
+        {
+          "name": "android.text.StaticLayout",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStatsLog",
+      "targets": [
+        {
+          "name": "android.util.StatsLog",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStatsManager",
+      "targets": [
+        {
+          "name": "android.app.StatsManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStatusBarManager",
+      "targets": [
+        {
+          "name": "android.app.StatusBarManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStorageManager",
+      "targets": [
+        {
+          "name": "android.os.storage.StorageManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStorageStatsManager",
+      "targets": [
+        {
+          "name": "android.app.usage.StorageStatsManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStrictModeVmPolicy",
+      "targets": [
+        {
+          "name": "android.os.StrictMode$VmPolicy",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowStringBlock",
+      "targets": [
+        {
+          "name": "android.content.res.StringBlock",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSubscriptionManager",
+      "targets": [
+        {
+          "name": "android.telephony.SubscriptionManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSurface",
+      "targets": [
+        {
+          "name": "android.view.Surface",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSurfaceControl",
+      "targets": [
+        {
+          "name": "android.view.SurfaceControl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSurfaceSyncGroup",
+      "targets": [
+        {
+          "name": "android.window.SurfaceSyncGroup",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSurfaceTexture",
+      "targets": [
+        {
+          "name": "android.graphics.SurfaceTexture",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSurfaceView",
+      "targets": [
+        {
+          "name": "android.view.SurfaceView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSuspendDialogInfo",
+      "targets": [
+        {
+          "name": "android.content.pm.SuspendDialogInfo",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSystemClock",
+      "targets": [
+        {
+          "name": "android.os.SystemClock",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSystemFonts",
+      "targets": [
+        {
+          "name": "android.graphics.fonts.SystemFonts",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSystemHealthManager",
+      "targets": [
+        {
+          "name": "android.os.health.SystemHealthManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSystemProperties",
+      "targets": [
+        {
+          "name": "android.os.SystemProperties",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSystemServiceRegistry",
+      "targets": [
+        {
+          "name": "android.app.SystemServiceRegistry",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowSystemVibrator",
+      "targets": [
+        {
+          "name": "android.os.SystemVibrator",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTabActivity",
+      "targets": [
+        {
+          "name": "android.app.TabActivity",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTabHost",
+      "targets": [
+        {
+          "name": "android.widget.TabHost",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTabHost$ShadowTabSpec",
+      "targets": [
+        {
+          "name": "android.widget.TabHost$TabSpec",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTabWidget",
+      "targets": [
+        {
+          "name": "android.widget.TabWidget",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTelecomManager",
+      "targets": [
+        {
+          "name": "android.telecom.TelecomManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTelephony",
+      "targets": [
+        {
+          "name": "android.provider.Telephony",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTelephony$ShadowSms",
+      "targets": [
+        {
+          "name": "android.provider.Telephony$Sms",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTelephonyFrameworkInitializer",
+      "targets": [
+        {
+          "name": "android.telephony.TelephonyFrameworkInitializer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTelephonyManager",
+      "targets": [
+        {
+          "name": "android.telephony.TelephonyManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTextToSpeech",
+      "targets": [
+        {
+          "name": "android.speech.tts.TextToSpeech",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTextUtils",
+      "targets": [
+        {
+          "name": "android.text.TextUtils",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTextView",
+      "targets": [
+        {
+          "name": "android.widget.TextView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowThreadedRenderer",
+      "targets": [
+        {
+          "name": "android.view.ThreadedRenderer",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTile",
+      "targets": [
+        {
+          "name": "android.service.quicksettings.Tile",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTileService",
+      "targets": [
+        {
+          "name": "android.service.quicksettings.TileService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTime",
+      "targets": [
+        {
+          "name": "android.text.format.Time",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTimeManager",
+      "targets": [
+        {
+          "name": "android.app.time.TimeManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTimePickerDialog",
+      "targets": [
+        {
+          "name": "android.app.TimePickerDialog",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTimeZoneFinder",
+      "targets": [
+        {
+          "name": "libcore.util.TimeZoneFinder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTimeZoneFinderQ",
+      "targets": [
+        {
+          "name": "libcore.timezone.TimeZoneFinder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTimeZoneFinderS",
+      "targets": [
+        {
+          "name": "com.android.i18n.timezone.TimeZoneFinder",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowToast",
+      "targets": [
+        {
+          "name": "android.widget.Toast",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowToneGenerator",
+      "targets": [
+        {
+          "name": "android.media.ToneGenerator",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTotalCaptureResult",
+      "targets": [
+        {
+          "name": "android.hardware.camera2.TotalCaptureResult",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTouchDelegate",
+      "targets": [
+        {
+          "name": "android.view.TouchDelegate",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTrace",
+      "targets": [
+        {
+          "name": "android.os.Trace",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTrafficStats",
+      "targets": [
+        {
+          "name": "android.net.TrafficStats",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTranslationManager",
+      "targets": [
+        {
+          "name": "android.view.translation.TranslationManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTransportControls",
+      "targets": [
+        {
+          "name": "android.media.session.MediaController$TransportControls",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowTypeface",
+      "targets": [
+        {
+          "name": "android.graphics.Typeface",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUIModeManager",
+      "targets": [
+        {
+          "name": "android.app.UiModeManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUiAutomation",
+      "targets": [
+        {
+          "name": "android.app.UiAutomation",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUsageStatsManager",
+      "targets": [
+        {
+          "name": "android.app.usage.UsageStatsManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUsbDeviceConnection",
+      "targets": [
+        {
+          "name": "android.hardware.usb.UsbDeviceConnection",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUsbManager",
+      "targets": [
+        {
+          "name": "android.hardware.usb.UsbManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUsbRequest",
+      "targets": [
+        {
+          "name": "android.hardware.usb.UsbRequest",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUserManager",
+      "targets": [
+        {
+          "name": "android.os.UserManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUwbAdapterStateListener",
+      "targets": [
+        {
+          "name": "android.uwb.AdapterStateListener",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowUwbManager",
+      "targets": [
+        {
+          "name": "android.uwb.UwbManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVMRuntime",
+      "targets": [
+        {
+          "name": "dalvik.system.VMRuntime",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowValueAnimator",
+      "targets": [
+        {
+          "name": "android.animation.ValueAnimator",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVcnManager",
+      "targets": [
+        {
+          "name": "android.net.vcn.VcnManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVectorDrawable",
+      "targets": [
+        {
+          "name": "android.graphics.drawable.VectorDrawable",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVelocityTracker",
+      "targets": [
+        {
+          "name": "android.view.VelocityTracker",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVibrator",
+      "targets": [
+        {
+          "name": "android.os.Vibrator",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVideoView",
+      "targets": [
+        {
+          "name": "android.widget.VideoView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowView",
+      "targets": [
+        {
+          "name": "android.view.View",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowViewAnimator",
+      "targets": [
+        {
+          "name": "android.widget.ViewAnimator",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowViewConfiguration",
+      "targets": [
+        {
+          "name": "android.view.ViewConfiguration",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowViewGroup",
+      "targets": [
+        {
+          "name": "android.view.ViewGroup",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowViewRootImpl",
+      "targets": [
+        {
+          "name": "android.view.ViewRootImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVirtualDeviceManager",
+      "targets": [
+        {
+          "name": "android.companion.virtual.VirtualDeviceManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVirtualDeviceManager$ShadowVirtualDevice",
+      "targets": [
+        {
+          "name": "android.companion.virtual.VirtualDeviceManager$VirtualDevice",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVirtualInputDevice",
+      "targets": [
+        {
+          "name": "android.hardware.input.VirtualInputDevice",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVirtualKeyboard",
+      "targets": [
+        {
+          "name": "android.hardware.input.VirtualKeyboard",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVirtualMouse",
+      "targets": [
+        {
+          "name": "android.hardware.input.VirtualMouse",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVirtualRefBasePtr",
+      "targets": [
+        {
+          "name": "com.android.internal.util.VirtualRefBasePtr",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVirtualSensor",
+      "targets": [
+        {
+          "name": "android.companion.virtual.sensor.VirtualSensor",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVirtualTouchscreen",
+      "targets": [
+        {
+          "name": "android.hardware.input.VirtualTouchscreen",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVisualVoicemailSms",
+      "targets": [
+        {
+          "name": "android.telephony.VisualVoicemailSms",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVisualVoicemailTask",
+      "targets": [
+        {
+          "name": "android.telephony.VisualVoicemailService$VisualVoicemailTask",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVisualizer",
+      "targets": [
+        {
+          "name": "android.media.audiofx.Visualizer",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVoiceInteractionService",
+      "targets": [
+        {
+          "name": "android.service.voice.VoiceInteractionService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVoiceInteractionSession",
+      "targets": [
+        {
+          "name": "android.service.voice.VoiceInteractionSession",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVoiceInteractor",
+      "targets": [
+        {
+          "name": "android.app.VoiceInteractor",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVpnManager",
+      "targets": [
+        {
+          "name": "android.net.VpnManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowVpnService",
+      "targets": [
+        {
+          "name": "android.net.VpnService",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWallpaperManager",
+      "targets": [
+        {
+          "name": "android.app.WallpaperManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWearableSensingManager",
+      "targets": [
+        {
+          "name": "android.app.wearable.WearableSensingManager",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWebSettings",
+      "targets": [
+        {
+          "name": "android.webkit.WebSettings",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWebStorage",
+      "targets": [
+        {
+          "name": "android.webkit.WebStorage",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWebSyncManager",
+      "targets": [
+        {
+          "name": "android.webkit.WebSyncManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWebView",
+      "targets": [
+        {
+          "name": "android.webkit.WebView",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWebViewDatabase",
+      "targets": [
+        {
+          "name": "android.webkit.WebViewDatabase",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiAwareManager",
+      "targets": [
+        {
+          "name": "android.net.wifi.aware.WifiAwareManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiConfiguration",
+      "targets": [
+        {
+          "name": "android.net.wifi.WifiConfiguration",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiInfo",
+      "targets": [
+        {
+          "name": "android.net.wifi.WifiInfo",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiManager",
+      "targets": [
+        {
+          "name": "android.net.wifi.WifiManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiManager$ShadowMulticastLock",
+      "targets": [
+        {
+          "name": "android.net.wifi.WifiManager$MulticastLock",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiManager$ShadowWifiLock",
+      "targets": [
+        {
+          "name": "android.net.wifi.WifiManager$WifiLock",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiP2pGroup",
+      "targets": [
+        {
+          "name": "android.net.wifi.p2p.WifiP2pGroup",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiP2pManager",
+      "targets": [
+        {
+          "name": "android.net.wifi.p2p.WifiP2pManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiRttManager",
+      "targets": [
+        {
+          "name": "android.net.wifi.rtt.WifiRttManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWifiScanner",
+      "targets": [
+        {
+          "name": "android.net.wifi.WifiScanner",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWindow",
+      "targets": [
+        {
+          "name": "android.view.Window",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWindowManager",
+      "targets": [
+        {
+          "name": "android.view.WindowManager",
+          "inAndroidSdk": true
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWindowManagerGlobal",
+      "targets": [
+        {
+          "name": "android.view.WindowManagerGlobal",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWindowManagerImpl",
+      "targets": [
+        {
+          "name": "android.view.WindowManagerImpl",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowWindowOnBackInvokedDispatcher",
+      "targets": [
+        {
+          "name": "android.window.WindowOnBackInvokedDispatcher",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowXmlBlock",
+      "targets": [
+        {
+          "name": "android.content.res.XmlBlock",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowXmlBlock$ShadowParser",
+      "targets": [
+        {
+          "name": "android.content.res.XmlBlock$Parser",
+          "inAndroidSdk": false
+        }
+      ]
+    },
+    {
+      "name": "org.robolectric.shadows.ShadowZoomButtonsController",
+      "targets": [
+        {
+          "name": "android.widget.ZoomButtonsController",
+          "inAndroidSdk": true
+        }
+      ]
+    }
+  ]
+}

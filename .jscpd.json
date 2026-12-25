@@ -1,0 +1,14 @@
+{
+  "minTokens": 70,
+  "threshold": 0,
+  "reporters": ["console"],
+  "format": ["javascript"],
+  "absolute": false,
+  "gitignore": true,
+  "ignore": [
+    "**/node_modules/**",
+    "**/.tools/**",
+    "**/_site/**",
+    "**/coverage/**"
+  ]
+}

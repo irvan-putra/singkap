@@ -1,0 +1,8 @@
+{
+  "groups": {
+    "js": ["lint", "format", "types", "duplication", "coverage"],
+    "web": ["html", "css", "markdown", "sources", "links", "drift", "build"],
+    "yaml": ["actionlint"],
+    "secrets": ["gitleaks"]
+  }
+}

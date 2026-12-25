@@ -1,0 +1,438 @@
+// Unit tests for the tools and the page script, no browser and no network.
+// Run: npm run unit. Under `npm run coverage` (c8) every line, branch and function must be hit.
+"use strict";
+
+const assert = require("assert");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { test: t } = require("node:test");
+
+const jar = require("./jar.js");
+const catalogue = require("./catalogue.js");
+const generate = require("./generate.js");
+const drift = require("./check_drift.js");
+const fetchJar = require("./fetch_jar.js");
+const buildSite = require("./build_site.js");
+const links = require("./check_links.js");
+const sources = require("./check_sources.js");
+const bootstrap = require("./bootstrap.js");
+const groups = require("./run_group.js");
+const app = require("../site/app.js");
+
+const ROOT = path.join(__dirname, "..");
+const JAR = path.join(ROOT, "data", "jars", "shadows-framework-4.14.1.jar");
+
+/** A throwaway directory with whatever a test puts in it. @param {Record<string, string>} files */
+function temp(files) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "singkap-"));
+  for (const [name, content] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+    fs.writeFileSync(path.join(dir, name), content);
+  }
+  return dir;
+}
+
+// --- tools/jar.js: the zip and the class files in it ---
+t("readZip finds the classes in a real jar", () => {
+  const entries = jar.readZip(fs.readFileSync(JAR));
+  assert.ok(entries.has("org/robolectric/shadows/ShadowView.class"));
+  assert.ok(entries.size > 1000);
+});
+t("readZip refuses something that is not a zip", () =>
+  assert.throws(() => jar.readZip(Buffer.alloc(10)), /not a zip file/));
+t("readClass refuses something that is not a class", () =>
+  assert.throws(() => jar.readClass(Buffer.alloc(8)), /not a class file/));
+t("className reads a descriptor, an array and a primitive", () => {
+  assert.strictEqual(jar.className("Landroid/os/SystemClock;"), "android.os.SystemClock");
+  assert.strictEqual(jar.className("[Landroid/os/File;"), "android.os.File[]");
+  assert.strictEqual(jar.className("I"), "I");
+});
+t("readClass finds @Implements and its flag", () => {
+  const entries = jar.readZip(fs.readFileSync(JAR));
+  const view = jar.readClass(entries.get("org/robolectric/shadows/ShadowView.class"));
+  assert.strictEqual(view.name, "org/robolectric/shadows/ShadowView");
+  assert.deepStrictEqual(view.implements, {
+    targets: ["android.view.View"],
+    isInAndroidSdk: true,
+  });
+  const camera = jar.readClass(entries.get("org/robolectric/shadows/ShadowCameraDeviceImpl.class"));
+  assert.deepStrictEqual(camera.implements, {
+    targets: ["android.hardware.camera2.impl.CameraDeviceImpl"],
+    isInAndroidSdk: false,
+  });
+});
+t("readClass returns nothing for a class with no @Implements", () => {
+  const entries = jar.readZip(fs.readFileSync(JAR));
+  const plain = [...entries].find(
+    ([name, bytes]) => name.endsWith(".class") && !bytes.includes("Lorg/robolectric/annotation/Implements;"),
+  );
+  assert.strictEqual(jar.readClass(plain[1]).implements, null);
+});
+
+// --- tools/catalogue.js: names and the catalogue ---
+t("splitName takes the last dot, not a fixed position", () => {
+  assert.deepStrictEqual(catalogue.splitName("android.hardware.camera2.CameraDevice"), {
+    packageName: "android.hardware.camera2",
+    simpleName: "CameraDevice",
+  });
+  assert.deepStrictEqual(catalogue.splitName("android.view.View"), {
+    packageName: "android.view",
+    simpleName: "View",
+  });
+  assert.deepStrictEqual(catalogue.splitName("View"), { packageName: "", simpleName: "View" });
+});
+t("catalogue counts shadows, targets and hidden classes", () => {
+  const data = catalogue.catalogue(jar.readZip(fs.readFileSync(JAR)), {
+    version: "4.14.1",
+    artifact: "org.robolectric:shadows-framework:4.14.1",
+    jarFile: "shadows-framework-4.14.1.jar",
+    jarSha256: "x",
+    jarBytes: 1,
+  });
+  assert.strictEqual(data.shadowCount, data.shadows.length);
+  assert.strictEqual(data.classCount, 1560);
+  assert.strictEqual(data.targetCount, 607);
+  assert.strictEqual(data.hiddenCount, 231);
+  assert.strictEqual(data.shadows[0].name < data.shadows[1].name, true);
+  assert.ok(data.shadows.some((shadow) => shadow.name === "org.robolectric.shadows.ShadowCameraDeviceImpl"));
+});
+
+// --- tools/generate.js: the page ---
+t("count groups thousands", () => {
+  assert.strictEqual(generate.count(7), "7");
+  assert.strictEqual(generate.count(1560), "1,560");
+  assert.strictEqual(generate.count(1234567), "1,234,567");
+});
+t("esc escapes what would break the page", () =>
+  assert.strictEqual(generate.esc('<a href="x">&'), "&lt;a href=&quot;x&quot;&gt;&amp;"));
+t("names and versions", () => {
+  assert.strictEqual(generate.jarName("4.14.1"), "shadows-framework-4.14.1.jar");
+  assert.strictEqual(generate.dataName("4.14.1"), "shadows-4.14.1.json");
+  assert.deepStrictEqual(["4.13", "4.14.1", "4.9"].sort(generate.newestFirst), ["4.14.1", "4.13", "4.9"]);
+  assert.strictEqual(generate.newestFirst("4.14.1", "4.14.1"), 0);
+  assert.strictEqual(generate.newestFirst("4.14.1", "4.14.2"), 1);
+  assert.strictEqual(generate.newestFirst("4.14.2", "4.14.1"), -1);
+});
+t("pageHref points at the newest page from anywhere", () => {
+  assert.strictEqual(generate.pageHref("4.14.1", "4.14.1"), "./");
+  assert.strictEqual(generate.pageHref("4.13", "4.14.1"), "./v-4.13.html");
+});
+t("picker is left out for a single version", () => assert.strictEqual(generate.picker("4.14.1", ["4.14.1"]), ""));
+t("picker links the other versions and marks the current one", () => {
+  const html = generate.picker("4.13", ["4.14.1", "4.13"]);
+  assert.ok(html.includes('<a href="./">4.14.1</a>'));
+  assert.ok(html.includes('<span aria-current="page">4.13</span>'));
+});
+t("rows mark the SDK flag and carry the search text", () => {
+  const html = generate.rows({
+    name: "org.robolectric.shadows.ShadowCameraDeviceImpl",
+    targets: [{ name: "android.hardware.camera2.impl.CameraDeviceImpl", inAndroidSdk: false }],
+  });
+  assert.ok(html.includes('data-sdk="false"'));
+  assert.ok(html.includes("camera2.impl.cameradeviceimpl"));
+  assert.ok(html.includes('<span class="badge hidden">no</span>'));
+});
+t("the page says what the flag decides and names the camera case", () => {
+  const data = generate.readJars(ROOT)[0];
+  const html = generate.page(data, ["4.14.1"]);
+  assert.ok(html.includes("607 shadows among 1,560 classes"));
+  assert.ok(html.includes("android.hardware.camera2.impl.CameraDeviceImpl"));
+  assert.ok(html.includes("AGPL-3.0"));
+  assert.ok(html.includes("facts about Robolectric's own classes"));
+  assert.strictEqual(html.includes("<nav class=\"versions\""), false);
+});
+t("build writes the data file and the newest page", () => {
+  const files = generate.build(ROOT);
+  assert.ok(files.has(path.join("data", "shadows-4.14.1.json")));
+  assert.ok(files.has(path.join("site", "index.html")));
+});
+t("build writes an older version as its own page", () => {
+  const root = temp({});
+  fs.mkdirSync(path.join(root, "data", "jars"), { recursive: true });
+  for (const version of ["4.14.1", "4.13"])
+    fs.copyFileSync(JAR, path.join(root, "data", "jars", "shadows-framework-" + version + ".jar"));
+  const files = generate.build(root);
+  assert.ok(files.has(path.join("site", "v-4.13.html")));
+  assert.ok(files.get(path.join("site", "index.html")).includes("what Robolectric 4.14.1 shadows"));
+  assert.ok(files.get(path.join("site", "v-4.13.html")).includes('<a href="./">4.14.1</a>'));
+  assert.throws(() => generate.build(temp({ "data/jars/keep.txt": "" })), /no jars/);
+});
+t("write puts the generated files on disk", () => {
+  const root = temp({});
+  fs.mkdirSync(path.join(root, "data", "jars"), { recursive: true });
+  fs.copyFileSync(JAR, path.join(root, "data", "jars", "shadows-framework-4.14.1.jar"));
+  generate.write(root);
+  assert.ok(fs.existsSync(path.join(root, "site", "index.html")));
+  assert.ok(fs.existsSync(path.join(root, "data", "shadows-4.14.1.json")));
+});
+
+// --- tools/check_drift.js: the page still matches the jar ---
+t("drift is clean in this repository", () =>
+  assert.deepStrictEqual(drift.drift(ROOT), { missing: [], differing: [], stale: [] }));
+t("drift reports a page that no longer matches", () => {
+  const root = temp({});
+  fs.mkdirSync(path.join(root, "data", "jars"), { recursive: true });
+  fs.copyFileSync(JAR, path.join(root, "data", "jars", "shadows-framework-4.14.1.jar"));
+  generate.write(root);
+  assert.deepStrictEqual(drift.drift(root), { missing: [], differing: [], stale: [] });
+  fs.writeFileSync(path.join(root, "site", "index.html"), "hand edited");
+  fs.rmSync(path.join(root, "data", "shadows-4.14.1.json"));
+  fs.writeFileSync(path.join(root, "site", "v-4.12.html"), "left behind");
+  const found = drift.drift(root);
+  assert.deepStrictEqual(found.missing, [path.join("data", "shadows-4.14.1.json")]);
+  assert.deepStrictEqual(found.differing, [path.join("site", "index.html")]);
+  assert.strictEqual(found.stale.length, 1);
+  const said = drift.report(found);
+  assert.ok(said.includes("npm run generate"));
+  assert.strictEqual(drift.report({ missing: [], differing: [], stale: [] }), null);
+});
+t("stale only reports the generated shapes", () => {
+  const root = temp({ "site/app.js": "x", "site/v-1.0.0.html": "x", "data/notes.json": "x" });
+  assert.deepStrictEqual(drift.stale(root, new Set()), [path.join(root, "site", "v-1.0.0.html")]);
+});
+
+// --- tools/fetch_jar.js: adding a version ---
+t("fetchVersion checks the published sha1 and writes the jar", async () => {
+  const body = Buffer.from("jar bytes");
+  const sha1 = require("crypto").createHash("sha1").update(body).digest("hex");
+  const dir = temp({});
+  const result = await fetchJar.fetchVersion("4.15.0", {
+    dir,
+    get: async (url) => (url.endsWith(".sha1") ? Buffer.from(sha1 + "\n") : body),
+  });
+  assert.strictEqual(result.bytes, body.length);
+  assert.ok(fs.existsSync(path.join(dir, "shadows-framework-4.15.0.jar")));
+});
+t("fetchVersion refuses a version that is not one", async () =>
+  assert.rejects(fetchJar.fetchVersion("latest", {}), /not a version/));
+t("fetchVersion refuses a jar that does not match its sha1", async () =>
+  assert.rejects(
+    fetchJar.fetchVersion("4.15.0", {
+      dir: temp({}),
+      get: async (url) => (url.endsWith(".sha1") ? Buffer.from("deadbeef") : Buffer.from("jar")),
+    }),
+    /sha1 mismatch/,
+  ));
+
+// --- tools/build_site.js: what Pages publishes ---
+t("copy takes every file and empties the target first", () => {
+  const from = temp({ "index.html": "page", "nested/app.js": "script" });
+  const to = temp({ "old.html": "stale" });
+  const copied = buildSite.copy(from, to);
+  assert.deepStrictEqual(copied, ["index.html", path.join("nested", "app.js")]);
+  assert.strictEqual(fs.existsSync(path.join(to, "old.html")), false);
+  assert.strictEqual(fs.readFileSync(path.join(to, "index.html"), "utf8"), "page");
+});
+
+// --- tools/check_links.js: this repository's own links ---
+t("htmlLinks and markdownLinks read both shapes", () => {
+  assert.deepStrictEqual(links.htmlLinks('<a href="a.html">x</a><img src="./b.png">'), ["a.html", "./b.png"]);
+  assert.deepStrictEqual(links.markdownLinks("[x](a.md) and <https://example.com>"), ["a.md", "https://example.com"]);
+});
+t("local is false for a scheme, a protocol-relative address and an empty target", () => {
+  assert.strictEqual(links.local("https://example.com"), false);
+  assert.strictEqual(links.local("mailto:someone@example.com"), false);
+  assert.strictEqual(links.local("//example.com"), false);
+  assert.strictEqual(links.local(""), false);
+  assert.strictEqual(links.local("./app.js"), true);
+});
+t("ids reads what a page defines", () => assert.deepStrictEqual([...links.ids('<p id="a"></p><p id="b">')], ["a", "b"]));
+t("checkFile accepts a link and a fragment that resolve", () => {
+  const root = temp({ "site/index.html": '<a href="./app.js">x</a><a href="#why">y</a><p id="why">', "site/app.js": "" });
+  const read = (/** @type {string} */ file) => fs.readFileSync(path.join(root, file), "utf8");
+  assert.deepStrictEqual(links.checkFile(root, "site/index.html", read), []);
+});
+t("checkFile reports a missing file and a missing fragment", () => {
+  const root = temp({ "site/index.html": '<a href="./gone.html">x</a><a href="./other.html#nope">y</a>', "site/other.html": "<p>" });
+  const read = (/** @type {string} */ file) => fs.readFileSync(path.join(root, file), "utf8");
+  const found = links.checkFile(root, "site/index.html", read);
+  assert.strictEqual(found.length, 2);
+  assert.ok(found[0].why.includes("no such file"));
+  assert.ok(found[1].why.includes("no id=nope"));
+});
+t("files lists the site pages and the root Markdown", () => {
+  const root = temp({ "site/index.html": "x", "site/app.js": "x", "README.md": "x" });
+  assert.deepStrictEqual(links.files(root), [path.join("site", "index.html"), "README.md"]);
+});
+t("check passes on this repository", () => assert.deepStrictEqual(links.check(ROOT), []));
+
+// --- tools/check_sources.js: SOURCES.md ---
+t("canonical drops the scheme, www, query and trailing slash", () =>
+  assert.strictEqual(sources.canonical("https://www.Example.com/page/?utm=1"), "example.com/page"));
+t("check accepts an entry with its four parts", () =>
+  assert.deepStrictEqual(sources.check("- 26 December 2026: <https://example.com> - A thing. Used in `README.md`.\n", () => true), []));
+t("check accepts an entry nothing uses", () =>
+  assert.deepStrictEqual(sources.check("- 26 December 2026: <https://example.com> - A thing. Not used in this repo.\n", () => true), []));
+t("check reports every way an entry can be unreadable", () => {
+  const text = [
+    "- no date here",
+    "- 26 Desember 2026: <https://a.example> - Not a month. Not used in this repo.",
+    "- 26 December 2026: no link. Not used in this repo.",
+    "- 26 December 2026: <https://a.example> - One. Not used in this repo.",
+    "- 26 December 2026: <https://www.a.example/> - The same one. Not used in this repo.",
+    "- 26 December 2026: <https://b.example> - No ending",
+    "- 26 December 2026: <https://c.example> - Uses a missing file. Used in `gone.md`.",
+  ].join("\n");
+  const found = sources.check(text, (file) => file !== "gone.md");
+  assert.strictEqual(found.length, 6);
+  assert.ok(found[0].why.includes("no date"));
+  assert.ok(found[1].why.includes("not a month"));
+  assert.ok(found[2].why.includes("no link"));
+  assert.ok(found[4].why.includes("the same link as line 4"));
+  assert.ok(found[5].why.includes("no \"Used in"));
+  assert.ok(found[6].why.includes("not here"));
+});
+t("check skips a fenced example and prose", () =>
+  assert.deepStrictEqual(sources.check("```\n- not an entry\n```\nProse.\n- 26 December 2026: <https://a.example> - Fine. Not used in this repo.\n", () => true), []));
+t("checkRepo passes on this repository", () => assert.deepStrictEqual(sources.checkRepo(ROOT), []));
+
+// --- tools/bootstrap.js: the pinned binaries ---
+t("install downloads what is missing and skips what is there", async () => {
+  const dir = temp({});
+  const archive = Buffer.from("tar");
+  const say = [];
+  const get = async () => archive;
+  const untar = (/** @type {Buffer} */ bytes, /** @type {string} */ to, /** @type {string} */ member) =>
+    fs.writeFileSync(path.join(to, member), bytes);
+  const sha = require("crypto").createHash("sha256").update(archive).digest("hex");
+  const binaries = [{ name: "fake", version: "1.0.0", url: "https://example.com/fake.tar.gz", sha256: sha, member: "fake" }];
+  const first = await bootstrap.install({ dir, get, untar, binaries, say: (line) => say.push(line) });
+  assert.strictEqual(first.length, 1);
+  assert.ok(say[0].startsWith("installed fake"));
+  const second = await bootstrap.install({ dir, get, untar, binaries, say: (line) => say.push(line) });
+  assert.strictEqual(second.length, 1);
+  assert.ok(say[say.length - 1].includes("already here"));
+});
+t("install refuses an archive whose sha256 is not the pinned one", async () => {
+  const dir = temp({});
+  const get = async () => Buffer.from("not the pinned bytes");
+  const untar = () => assert.fail("nothing should be unpacked");
+  const binaries = [{ name: "fake", version: "1.0.0", url: "https://example.com/fake.tar.gz", sha256: "00", member: "fake" }];
+  await assert.rejects(bootstrap.install({ dir, get, untar, binaries, say: () => {} }), /sha256 is/);
+});
+
+t("untar unpacks one member of a real archive", () => {
+  const dir = temp({ "member.txt": "hello" });
+  require("child_process").execFileSync("tar", ["-czf", path.join(dir, "one.tar.gz"), "-C", dir, "member.txt"]);
+  const archive = fs.readFileSync(path.join(dir, "one.tar.gz"));
+  fs.rmSync(path.join(dir, "member.txt"));
+  bootstrap.untar(archive, dir, "member.txt");
+  assert.strictEqual(fs.readFileSync(path.join(dir, "member.txt"), "utf8"), "hello");
+  assert.strictEqual(fs.existsSync(path.join(dir, ".download.tar.gz")), false);
+});
+
+// --- tools/run_group.js: the check list ---
+t("stepsFor reads a group and flattens all", () => {
+  const cfg = { groups: { a: ["one"], b: ["two", "three"] } };
+  assert.deepStrictEqual(groups.stepsFor(cfg, "a"), ["one"]);
+  assert.deepStrictEqual(groups.stepsFor(cfg, "all"), ["one", "two", "three"]);
+  assert.throws(() => groups.stepsFor(cfg, "nope"), /no group named/);
+});
+t("main stops at the first failing step", () => {
+  const cfg = { groups: { a: ["one", "two"] } };
+  const ran = [];
+  const said = [];
+  const quiet = console.log;
+  console.log = (line) => said.push(line);
+  try {
+    const code = groups.main("a", {
+      cfg,
+      run: (step) => {
+        ran.push(step);
+        return step === "one" ? 0 : 3;
+      },
+    });
+    assert.strictEqual(code, 3);
+    assert.deepStrictEqual(ran, ["one", "two"]);
+    const ok = groups.main("a", { cfg, run: () => 0 });
+    assert.strictEqual(ok, 0);
+  } finally {
+    console.log = quiet;
+  }
+  assert.ok(said.includes("all checks passed"));
+});
+t("the check list names every group the workflows run", () => {
+  const cfg = groups.config();
+  assert.deepStrictEqual(Object.keys(cfg.groups), ["js", "web", "yaml", "secrets"]);
+});
+
+// --- site/app.js: search and filters ---
+t("shows filters by mode and by text", () => {
+  const sdk = { dataset: { sdk: "true", search: "android.view.view" } };
+  const hidden = { dataset: { sdk: "false", search: "android.hardware.camera2.impl.cameradeviceimpl" } };
+  assert.strictEqual(app.shows(sdk, "", "all"), true);
+  assert.strictEqual(app.shows(hidden, "", "all"), true);
+  assert.strictEqual(app.shows(hidden, "", "sdk"), false);
+  assert.strictEqual(app.shows(sdk, "", "hidden"), false);
+  assert.strictEqual(app.shows(sdk, "view", "sdk"), true);
+  assert.strictEqual(app.shows(sdk, "camera", "all"), false);
+  assert.strictEqual(app.shows({ dataset: {} }, "", "all"), true);
+});
+
+/** A document just real enough for the page script. */
+function page() {
+  const status = { textContent: "" };
+  const input = { value: "", on: null };
+  input.addEventListener = (/** @type {string} */ kind, /** @type {() => void} */ fn) => {
+    input.on = fn;
+  };
+  const buttons = ["all", "sdk", "hidden"].map((mode) => {
+    /** @type {any} */
+    const button = { dataset: { mode }, attrs: {}, on: null };
+    button.addEventListener = (/** @type {string} */ kind, /** @type {() => void} */ fn) => {
+      button.on = fn;
+    };
+    button.setAttribute = (/** @type {string} */ key, /** @type {string} */ value) => {
+      button.attrs[key] = value;
+    };
+    return button;
+  });
+  const rows = [
+    { dataset: { sdk: "true", search: "android.view.view" }, hidden: false },
+    { dataset: { sdk: "false", search: "android.hardware.camera2.impl.cameradeviceimpl" }, hidden: false },
+  ];
+  return {
+    rows,
+    status,
+    input,
+    buttons,
+    doc: {
+      getElementById: (/** @type {string} */ id) => (id === "q" ? input : id === "shown" ? status : null),
+      querySelectorAll: (/** @type {string} */ selector) => (selector === "tbody tr" ? rows : buttons),
+    },
+  };
+}
+t("apply hides what does not match and counts what is left", () => {
+  const pageOne = page();
+  const doc = /** @type {any} */ (pageOne.doc);
+  assert.strictEqual(app.apply(doc, "", "all"), 2);
+  assert.strictEqual(pageOne.status.textContent, "All 2 shown.");
+  assert.strictEqual(app.apply(doc, "camera", "all"), 1);
+  assert.strictEqual(pageOne.status.textContent, "1 of 2 shown.");
+  assert.strictEqual(pageOne.rows[0].hidden, true);
+  assert.strictEqual(app.apply(doc, "", "hidden"), 1);
+});
+t("apply leaves the count alone on a page without one", () => {
+  const pageOne = page();
+  const doc = /** @type {any} */ ({ ...pageOne.doc, getElementById: () => null });
+  assert.strictEqual(app.apply(doc, "", "all"), 2);
+});
+t("init wires the search field and the buttons", () => {
+  const pageOne = page();
+  const doc = /** @type {any} */ (pageOne.doc);
+  const wired = app.init(doc);
+  assert.ok(wired);
+  pageOne.input.value = "camera";
+  pageOne.input.on();
+  assert.strictEqual(pageOne.status.textContent, "1 of 2 shown.");
+  pageOne.buttons[2].on();
+  assert.strictEqual(pageOne.buttons[2].attrs["aria-pressed"], "true");
+  assert.strictEqual(pageOne.buttons[0].attrs["aria-pressed"], "false");
+  assert.strictEqual(pageOne.status.textContent, "1 of 2 shown.");
+  assert.strictEqual(wired.update(), 1);
+});
+t("init does nothing on a page with no search field", () => {
+  const doc = /** @type {any} */ ({ getElementById: () => null });
+  assert.strictEqual(app.init(doc), null);
+});

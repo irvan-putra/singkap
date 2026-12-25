@@ -1,0 +1,2 @@
+// MD013 (line length) is off on purpose: line-length limits are bikeshedding. See README.
+{ "config": { "default": true, "MD013": false } }

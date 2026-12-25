@@ -1,0 +1,42 @@
+{
+  "name": "singkap-checks",
+  "private": true,
+  "description": "Dev tools for CI only: the page is generated HTML with no dependencies at runtime.",
+  "scripts": {
+    "bootstrap": "node tools/bootstrap.js",
+    "generate": "node tools/generate.js",
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "types": "tsc -p tsconfig.json",
+    "duplication": "jscpd site tools",
+    "unit": "node --test tools/unit_tests.js",
+    "coverage": "c8 node --test tools/unit_tests.js",
+    "html": "html-validate site/*.html",
+    "css": "stylelint site/*.css site/*.html",
+    "markdown": "markdownlint-cli2 README.md SOURCES.md AI-DECLARATION.md CONTRIBUTING.md",
+    "sources": "node tools/check_sources.js",
+    "links": "node tools/check_links.js",
+    "drift": "node tools/check_drift.js",
+    "build": "node tools/build_site.js",
+    "actionlint": ".tools/bin/actionlint .github/workflows/*.yml",
+    "gitleaks": ".tools/bin/gitleaks git --no-banner --redact .",
+    "check": "sh tools/check.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.20.7",
+    "axe-core": "^4.14.1",
+    "c8": "^10.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "html-validate": "11.27.0",
+    "jscpd": "^5.4.4",
+    "markdownlint-cli2": "0.24.2",
+    "marked": "^15.0.12",
+    "postcss-html": "2.0.1",
+    "prettier": "3.10.2",
+    "stylelint": "18.2.0",
+    "stylelint-config-recommended": "19.1.0",
+    "typescript": "^7.0.2"
+  }
+}

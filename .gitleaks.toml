@@ -1,0 +1,4 @@
+# Secret scan: gitleaks with its default rules, no allowlist. If a real-looking fake is
+# needed in a test, build it at run time instead of committing it.
+[extend]
+useDefault = true

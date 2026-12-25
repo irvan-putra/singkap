@@ -1,0 +1,44 @@
+name: patuh consistency gate
+
+# Family consistency checks from irvan-putra/patuh, shipped in the template so a repository made
+# from cetakan starts checked instead of starting with nothing. On every push: the source gate on
+# the exact pushed tree. Manual dispatch also verifies the live release, which only means something
+# in a project that has one.
+#
+# The app name is read from the repository name, because a template cannot know what the repository
+# will be called. Every app in the family is registered in patuh's projects.json under its repository
+# name, so a stamped repo needs no edit here. A repository discovery has not registered yet reads as
+# inventory-only in the registry, which the gate reports as a review note rather than a failure: it
+# watches commit identity and the push guard until someone qualifies the rest.
+#
+# Pinned to a full commit, not a tag: tags move, and a moving pin would let a rule change land on
+# every repository without a review.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-gate:
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@15c07a118035955e9b7c988121f242206f731259
+    with:
+      app: ${{ github.event.repository.name }}
+      published: false
+
+  verify-live-release:
+    if: github.event_name == 'workflow_dispatch'
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@15c07a118035955e9b7c988121f242206f731259
+    with:
+      app: ${{ github.event.repository.name }}
+      published: true
+
+  identity:
+    # Every commit a push carries is authored and committed by somebody this
+    # repository records, and the guard files it carries are patuh's copies.
+    # The check itself lives in cetakan so it can be fixed in one place.
+    uses: irvan-putra/cetakan/.github/workflows/identity-guard.yml@8fe55c9688972d191284bbfa159928b725fd6a47
+    with:
+      before: ${{ github.event.before }}

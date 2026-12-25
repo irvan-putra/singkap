@@ -1,0 +1,23 @@
+# CodeQL code scanning for JavaScript. Free for public repos; findings appear on the
+# repo's Security tab.
+name: CodeQL
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+jobs:
+  analyze:
+    name: Analyze (javascript-typescript)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+      - name: Start CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - name: Run the analysis
+        uses: github/codeql-action/analyze@v3
