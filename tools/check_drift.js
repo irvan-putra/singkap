@@ -77,7 +77,7 @@ function report(found) {
 
 module.exports = { drift, report, stale };
 
-/* c8 ignore next 8 -- the CLI entry point is run by `npm run drift`, not by a unit test */
+/* c8 ignore start -- the CLI entry point is run by `npm run drift`, not by a unit test */
 if (require.main === module) {
   const found = report(drift(path.join(__dirname, "..")));
   if (found) {
@@ -85,3 +85,4 @@ if (require.main === module) {
     process.exitCode = 1;
   } else console.log("drift: the page and the data match the jar");
 }
+/* c8 ignore stop */

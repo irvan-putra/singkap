@@ -45,6 +45,7 @@ function main(name, opts) {
   const o = Object.assign(
     {
       cfg: config(),
+      /* c8 ignore next 6 -- the default runner shells out to npm; the tests inject one */
       run: (/** @type {string} */ step) => {
         const done = spawnSync("npm", ["run", step], {
           stdio: "inherit",

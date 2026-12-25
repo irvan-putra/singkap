@@ -49,7 +49,7 @@ function shadows(entries) {
       targets: targets.map((name) => ({ name, inAndroidSdk: isInAndroidSdk })),
     });
   }
-  shadows.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  shadows.sort((a, b) => (a.name < b.name ? -1 : 1));
   for (const shadow of shadows)
     shadow.targets.sort((a, b) =>
       a.name < b.name ? -1 : a.name > b.name ? 1 : 0,

@@ -55,7 +55,7 @@ async function fetchVersion(version, options) {
 
 module.exports = { fetchVersion };
 
-/* c8 ignore next 15 -- the CLI entry point is run by hand to add a version, not by a unit test */
+/* c8 ignore start -- the CLI entry point is run by hand to add a version, not by a unit test */
 if (require.main === module) {
   const version = process.argv[2];
   if (!version) {
@@ -79,3 +79,4 @@ if (require.main === module) {
       },
     );
 }
+/* c8 ignore stop */

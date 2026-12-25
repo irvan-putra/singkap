@@ -77,7 +77,7 @@ async function install(options) {
 
 module.exports = { BINARIES, install, untar };
 
-/* c8 ignore next 9 -- the CLI entry point is run by the checks, not by a unit test */
+/* c8 ignore start -- the CLI entry point is run by the checks, not by a unit test */
 if (require.main === module) {
   install().then(
     (have) =>
@@ -90,3 +90,4 @@ if (require.main === module) {
     },
   );
 }
+/* c8 ignore stop */

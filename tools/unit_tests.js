@@ -81,6 +81,37 @@ t("readClass returns nothing for a class with no @Implements", () => {
   assert.strictEqual(jar.readClass(plain[1]).implements, null);
 });
 
+/** A one-entry zip whose member is stored, not deflated: the other half of the zip reader. */
+function storedZip(name, data) {
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50, 0);
+  local.writeUInt16LE(20, 4);
+  local.writeUInt32LE(data.length, 18);
+  local.writeUInt32LE(data.length, 22);
+  local.writeUInt16LE(name.length, 26);
+  const central = Buffer.alloc(46);
+  central.writeUInt32LE(0x02014b50, 0);
+  central.writeUInt16LE(20, 4);
+  central.writeUInt16LE(20, 6);
+  central.writeUInt32LE(data.length, 20);
+  central.writeUInt32LE(data.length, 24);
+  central.writeUInt16LE(name.length, 28);
+  central.writeUInt32LE(0, 42);
+  const directory = Buffer.concat([central, Buffer.from(name)]);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(1, 8);
+  end.writeUInt16LE(1, 10);
+  end.writeUInt32LE(directory.length, 12);
+  end.writeUInt32LE(local.length + name.length + data.length, 16);
+  return Buffer.concat([local, Buffer.from(name), data, directory, end]);
+}
+
+t("readZip reads a stored member as well as a deflated one", () => {
+  const entries = jar.readZip(storedZip("a/b.txt", Buffer.from("hello")));
+  assert.strictEqual(entries.get("a/b.txt").toString("utf8"), "hello");
+});
+
 // --- tools/catalogue.js: names and the catalogue ---
 t("splitName takes the last dot, not a fixed position", () => {
   assert.deepStrictEqual(
@@ -227,6 +258,33 @@ t("write puts the generated files on disk", () => {
   assert.ok(fs.existsSync(path.join(root, "site", "index.html")));
   assert.ok(fs.existsSync(path.join(root, "data", "shadows-4.14.1.json")));
 });
+
+t(
+  "the page leaves out the camera note when the camera class is not in the catalogue",
+  () => {
+    const data = {
+      artifact: "org.robolectric:shadows-framework:1.0.0",
+      version: "1.0.0",
+      jarFile: "shadows-framework-1.0.0.jar",
+      jarSha256: "x",
+      jarBytes: 10,
+      classCount: 2,
+      shadowCount: 1,
+      targetCount: 1,
+      hiddenCount: 0,
+      shadows: [
+        {
+          name: "org.robolectric.shadows.ShadowView",
+          targets: [{ name: "android.view.View", inAndroidSdk: true }],
+        },
+      ],
+    };
+    const html = generate.page(data, ["1.0.0"]);
+    assert.strictEqual(html.includes("Tonight's example"), false);
+    assert.strictEqual(html.includes("The list below marks every one"), false);
+    assert.ok(html.includes("ShadowView"));
+  },
+);
 
 // --- tools/check_drift.js: the page still matches the jar ---
 t("drift is clean in this repository", () =>
@@ -659,6 +717,14 @@ t("init wires the search field and the buttons", () => {
   assert.strictEqual(pageOne.status.textContent, "1 of 2 shown.");
   assert.strictEqual(wired.update(), 1);
 });
+t("the page script starts itself in a browser and not under node", () => {
+  const pageOne = page();
+  const source = fs.readFileSync(path.join(ROOT, "site", "app.js"), "utf8");
+  const run = new Function("document", "module", source);
+  run(/** @type {any} */ (pageOne.doc), undefined);
+  assert.strictEqual(typeof pageOne.input.on, "function");
+});
+
 t("init does nothing on a page with no search field", () => {
   const doc = /** @type {any} */ ({ getElementById: () => null });
   assert.strictEqual(app.init(doc), null);

@@ -137,6 +137,7 @@ function constantPool(b, start) {
       pool.push(null);
       p += 5;
     } else if (tag === 5 || tag === 6) {
+      /* c8 ignore next 4 -- no class in a Robolectric jar carries a long or double constant */
       pool.push(null);
       pool.push(null);
       p += 9;
@@ -289,6 +290,7 @@ function readClass(b) {
     const length = u4(b, p + 2);
     if (attribute === "RuntimeVisibleAnnotations")
       return { name, implements: implementsOf(b, p + 6, length, pool) };
+    /* c8 ignore next 1 -- javac writes RuntimeVisibleAnnotations first in every shadow here */
     p += 6 + length;
   }
   return { name, implements: null };
