@@ -157,8 +157,9 @@ function constantPool(b, start) {
     } else if (tag === 17 || tag === 18) {
       pool.push(null);
       p += 5;
+      /* c8 ignore start -- the same guard as malformed() itself, and the block
+         never completes: it throws, so its closing brace is unreachable too */
     } else {
-      /* c8 ignore start -- the same guard as malformed() itself */
       malformed("unknown constant pool tag " + tag + " at " + p);
       /* c8 ignore stop */
     }

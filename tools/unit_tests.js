@@ -675,6 +675,7 @@ t("shows filters by mode and by text", () => {
   assert.strictEqual(app.shows(sdk, "view", "sdk"), true);
   assert.strictEqual(app.shows(sdk, "camera", "all"), false);
   assert.strictEqual(app.shows({ dataset: {} }, "", "all"), true);
+  assert.strictEqual(app.shows({ dataset: {} }, "camera", "all"), false);
 });
 
 /** A document just real enough for the page script. */
