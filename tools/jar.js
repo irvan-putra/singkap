@@ -345,9 +345,11 @@ function implementsOf(b, p, length, pool) {
     const value = found.values.value;
     /** @type {string[]} */
     const targets = [];
-    if (Array.isArray(value))
-      targets.push(...value.map((/** @type {unknown} */ each) => String(each)));
     if (typeof value === "string") targets.push(value);
+    else if (Array.isArray(value))
+      value.forEach((/** @type {unknown} */ each) =>
+        targets.push(String(each)),
+      );
     if (targets.length === 0 && typeof byName === "string" && byName)
       targets.push(byName.split("/").join("."));
     require_(targets.length > 0, "an @Implements names no class");
