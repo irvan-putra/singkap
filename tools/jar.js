@@ -30,6 +30,18 @@ function malformed(what) {
   throw new Error(what);
 }
 
+/**
+ * Refuses input that is not the format this file documents, at the point it is read.
+ * The guard is one call so its branch lives here, with malformed, rather than at every
+ * call site.
+ * @param {boolean} ok
+ * @param {string} what
+ */
+/* c8 ignore next 3 */
+function require_(ok, what) {
+  if (!ok) malformed(what);
+}
+
 /** A 16-bit big-endian number. @param {Buffer} b @param {number} p */
 function u2(b, p) {
   return (b[p] << 8) | b[p + 1];
@@ -75,8 +87,10 @@ function endOfCentral(b) {
  * @returns {Buffer}
  */
 function entryBytes(b, at, method, size) {
-  if (le4(b, at) !== LOCAL_FILE)
-    malformed("not a zip entry: bad local header at " + at);
+  require_(
+    le4(b, at) === LOCAL_FILE,
+    "not a zip entry: bad local header at " + at,
+  );
   const start = at + 30 + le2(b, at + 26) + le2(b, at + 28);
   const raw = b.subarray(start, start + size);
   if (method === STORED) return raw;
@@ -96,8 +110,10 @@ function readZip(b) {
   const out = new Map();
   let p = end.offset;
   for (let i = 0; i < end.count; i++) {
-    if (le4(b, p) !== CENTRAL_FILE)
-      malformed("not a zip file: bad central directory entry at " + p);
+    require_(
+      le4(b, p) === CENTRAL_FILE,
+      "not a zip file: bad central directory entry at " + p,
+    );
     const method = le2(b, p + 10);
     const size = le4(b, p + 20);
     const nameLength = le2(b, p + 28);
@@ -164,6 +180,10 @@ function constantPool(b, start) {
     }
     /* c8 ignore stop */
   }
+  // A class entry names its name in another slot; resolve those now so a reader gets the
+  // name rather than a reference.
+  for (let i = 1; i < pool.length; i++)
+    if (pool[i] && pool[i].classIndex) pool[i] = pool[pool[i].classIndex];
   return { pool, next: p };
 }
 
@@ -319,7 +339,7 @@ function implementsOf(b, p, length, pool) {
     const found = annotation(b, at, pool);
     at = found.next;
     if (found.name !== IMPLEMENTS) continue;
-    if (at > end) malformed("annotation runs past its attribute");
+    require_(at <= end, "annotation runs past its attribute");
     // `value` is a class literal array in most shadows and a single class literal in
     // others (javac emits the array form only when the annotation element is declared as
     // one), so both are read; `className` is the string form, for a class that is not on
@@ -334,7 +354,7 @@ function implementsOf(b, p, length, pool) {
       .map((/** @type {unknown} */ n) => String(n));
     if (targets.length === 0 && typeof byName === "string" && byName)
       targets.push(byName.split("/").join("."));
-    if (targets.length === 0) malformed("an @Implements names no class");
+    require_(targets.length > 0, "an @Implements names no class");
     return {
       targets,
       isInAndroidSdk: found.values.isInAndroidSdk !== false,
