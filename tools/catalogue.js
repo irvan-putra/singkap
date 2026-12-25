@@ -51,7 +51,9 @@ function shadows(entries) {
   }
   shadows.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   for (const shadow of shadows)
-    shadow.targets.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    shadow.targets.sort((a, b) =>
+      a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
+    );
   return { shadows, classCount };
 }
 
@@ -64,7 +66,10 @@ function shadows(entries) {
  */
 function catalogue(entries, meta) {
   const found = shadows(entries);
-  const rows = found.shadows.reduce((n, shadow) => n + shadow.targets.length, 0);
+  const rows = found.shadows.reduce(
+    (n, shadow) => n + shadow.targets.length,
+    0,
+  );
   const hidden = found.shadows.reduce(
     (n, shadow) => n + shadow.targets.filter((t) => !t.inAndroidSdk).length,
     0,

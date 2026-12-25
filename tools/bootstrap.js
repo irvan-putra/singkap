@@ -103,7 +103,10 @@ module.exports = { BINARIES, get, install, untar };
 /* c8 ignore next 9 -- the CLI entry point is run by the checks, not by a unit test */
 if (require.main === module) {
   install().then(
-    (have) => console.log("tools: " + have.map((file) => path.basename(file)).join(", ")),
+    (have) =>
+      console.log(
+        "tools: " + have.map((file) => path.basename(file)).join(", "),
+      ),
     (error) => {
       console.error(error.message);
       process.exitCode = 1;

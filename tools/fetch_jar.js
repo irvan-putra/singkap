@@ -57,11 +57,18 @@ async function fetchVersion(version, options) {
     throw new Error("not a version: " + version + " (expected 1.2.3)");
   const base = MAVEN + "/" + version + "/shadows-framework-" + version;
   const jar = await download(base + ".jar");
-  const published = (await download(base + ".jar.sha1")).toString("utf8").trim();
+  const published = (await download(base + ".jar.sha1"))
+    .toString("utf8")
+    .trim();
   const actual = crypto.createHash("sha1").update(jar).digest("hex");
   if (published !== actual)
     throw new Error(
-      "sha1 mismatch for " + version + ": Maven Central publishes " + published + ", the download is " + actual,
+      "sha1 mismatch for " +
+        version +
+        ": Maven Central publishes " +
+        published +
+        ", the download is " +
+        actual,
     );
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "shadows-framework-" + version + ".jar");
@@ -83,7 +90,16 @@ if (require.main === module) {
     process.exitCode = 2;
   } else
     fetchVersion(version).then(
-      (result) => console.log("wrote " + result.file + " (" + result.bytes + " bytes, sha256 " + result.sha256 + ")"),
+      (result) =>
+        console.log(
+          "wrote " +
+            result.file +
+            " (" +
+            result.bytes +
+            " bytes, sha256 " +
+            result.sha256 +
+            ")",
+        ),
       (error) => {
         console.error(error.message);
         process.exitCode = 1;

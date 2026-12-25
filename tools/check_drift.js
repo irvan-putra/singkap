@@ -50,15 +50,27 @@ function drift(root) {
     if (!fs.existsSync(full)) missing.push(file);
     else if (fs.readFileSync(full, "utf8") !== content) differing.push(file);
   }
-  return { missing, differing, stale: stale(root, new Set([...expected.keys()].map((f) => path.join(root, f)))) };
+  return {
+    missing,
+    differing,
+    stale: stale(
+      root,
+      new Set([...expected.keys()].map((f) => path.join(root, f))),
+    ),
+  };
 }
 
 /** One line per problem, or null when there is none. @param {ReturnType<typeof drift>} found */
 function report(found) {
   const lines = [];
   for (const file of found.missing) lines.push("missing: " + file);
-  for (const file of found.differing) lines.push("differs from the jar: " + file);
-  for (const file of found.stale) lines.push("generated but no longer produced: " + path.relative(path.join(__dirname, ".."), file));
+  for (const file of found.differing)
+    lines.push("differs from the jar: " + file);
+  for (const file of found.stale)
+    lines.push(
+      "generated but no longer produced: " +
+        path.relative(path.join(__dirname, ".."), file),
+    );
   if (lines.length === 0) return null;
   return lines.join("\n") + "\nrun `npm run generate` and commit the result";
 }

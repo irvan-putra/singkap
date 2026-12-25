@@ -29,11 +29,7 @@ function apply(doc, query, mode) {
   const needle = query.trim().toLowerCase();
   let shown = 0;
   for (const row of rows) {
-    const match = shows(
-      /** @type {HTMLTableRowElement} */ (row),
-      needle,
-      mode,
-    );
+    const match = shows(/** @type {HTMLTableRowElement} */ (row), needle, mode);
     /** @type {HTMLElement} */ (row).hidden = !match;
     if (match) shown++;
   }
@@ -54,7 +50,9 @@ function apply(doc, query, mode) {
  * @returns {{update: () => number} | null}
  */
 function init(doc) {
-  const input = /** @type {HTMLInputElement | null} */ (doc.getElementById("q"));
+  const input = /** @type {HTMLInputElement | null} */ (
+    doc.getElementById("q")
+  );
   const status = doc.getElementById("shown");
   if (!input || !status) return null;
   const buttons = Array.from(doc.querySelectorAll("button[data-mode]"));
@@ -74,4 +72,5 @@ function init(doc) {
 }
 
 if (typeof module !== "undefined") module.exports = { apply, init, shows };
-if (typeof document !== "undefined" && typeof module === "undefined") init(document);
+if (typeof document !== "undefined" && typeof module === "undefined")
+  init(document);

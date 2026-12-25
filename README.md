@@ -77,22 +77,22 @@ fails when the page and the jar disagree.
 `npm run check` runs all of them, in the order `tools/check_groups.json` lists; CI runs the same
 groups, one job each, so the local verdict and CI cannot disagree.
 
-| Step | What it does |
-| --- | --- |
-| `lint` | ESLint over the tools and the page script |
-| `format` | Prettier, check only |
-| `types` | TypeScript over the JavaScript, strict, no emit |
-| `duplication` | jscpd: a clone of 70 tokens fails |
-| `coverage` | the tests under c8, 100% lines, branches, functions and statements |
-| `html` | html-validate on the generated page |
-| `css` | stylelint on the stylesheet and the page |
-| `markdown` | markdownlint on the Markdown |
-| `sources` | SOURCES.md: every entry has its date, link, description and use |
-| `links` | every relative link and fragment resolves; external addresses are not contacted |
-| `drift` | the page and the data still match the jar |
-| `build` | copies `site/` to `_site/`, which is what Pages publishes |
-| `actionlint` | the workflows |
-| `gitleaks` | the whole history |
+| Step          | What it does                                                                    |
+| ------------- | ------------------------------------------------------------------------------- |
+| `lint`        | ESLint over the tools and the page script                                       |
+| `format`      | Prettier, check only                                                            |
+| `types`       | TypeScript over the JavaScript, strict, no emit                                 |
+| `duplication` | jscpd: a clone of 70 tokens fails                                               |
+| `coverage`    | the tests under c8, 100% lines, branches, functions and statements              |
+| `html`        | html-validate on the generated page                                             |
+| `css`         | stylelint on the stylesheet and the page                                        |
+| `markdown`    | markdownlint on the Markdown                                                    |
+| `sources`     | SOURCES.md: every entry has its date, link, description and use                 |
+| `links`       | every relative link and fragment resolves; external addresses are not contacted |
+| `drift`       | the page and the data still match the jar                                       |
+| `build`       | copies `site/` to `_site/`, which is what Pages publishes                       |
+| `actionlint`  | the workflows                                                                   |
+| `gitleaks`    | the whole history                                                               |
 
 The coverage gate is 100% on every file, tests included in neither the count nor the gate. That is
 the [cetakan](https://github.com/irvan-putra/cetakan) check set, minus the Python and Android

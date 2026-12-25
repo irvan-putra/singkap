@@ -17,7 +17,10 @@ function copy(from, to) {
   fs.mkdirSync(to, { recursive: true });
   /** @type {string[]} */
   const copied = [];
-  for (const entry of fs.readdirSync(from, { withFileTypes: true, recursive: true })) {
+  for (const entry of fs.readdirSync(from, {
+    withFileTypes: true,
+    recursive: true,
+  })) {
     if (!entry.isFile()) continue;
     const source = path.join(entry.parentPath, entry.name);
     const relative = path.relative(from, source);

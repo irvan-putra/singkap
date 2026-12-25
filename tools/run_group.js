@@ -27,7 +27,12 @@ function stepsFor(cfg, name) {
   if (name === "all") return Object.values(cfg.groups).flat();
   const steps = cfg.groups[name];
   if (!steps)
-    throw new Error("run_group: no group named " + name + ". Groups: all, " + Object.keys(cfg.groups).join(", "));
+    throw new Error(
+      "run_group: no group named " +
+        name +
+        ". Groups: all, " +
+        Object.keys(cfg.groups).join(", "),
+    );
   return steps;
 }
 
@@ -41,7 +46,9 @@ function main(name, opts) {
     {
       cfg: config(),
       run: (/** @type {string} */ step) => {
-        const done = spawnSync("npm", ["run", step], { stdio: "inherit" }).status;
+        const done = spawnSync("npm", ["run", step], {
+          stdio: "inherit",
+        }).status;
         // `status || 1` was the bug that made every passing step read as a failure: 0 is falsy.
         return done === null ? 1 : done;
       },

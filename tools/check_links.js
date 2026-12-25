@@ -19,7 +19,8 @@ const ROOT = path.join(__dirname, "..");
 function htmlLinks(text) {
   /** @type {string[]} */
   const out = [];
-  for (const match of text.matchAll(/(?:href|src)="([^"]*)"/g)) out.push(match[1]);
+  for (const match of text.matchAll(/(?:href|src)="([^"]*)"/g))
+    out.push(match[1]);
   return out;
 }
 
@@ -32,7 +33,8 @@ function markdownLinks(text) {
   /** @type {string[]} */
   const out = [];
   for (const match of text.matchAll(/\]\(([^)\s]+)\)/g)) out.push(match[1]);
-  for (const match of text.matchAll(/<([a-z][a-z0-9+.-]*:\/\/[^>\s]+)>/gi)) out.push(match[1]);
+  for (const match of text.matchAll(/<([a-z][a-z0-9+.-]*:\/\/[^>\s]+)>/gi))
+    out.push(match[1]);
   return out;
 }
 
@@ -43,7 +45,11 @@ function markdownLinks(text) {
  * @returns {boolean}
  */
 function local(target) {
-  return target !== "" && !/^[a-z][a-z0-9+.-]*:/i.test(target) && !target.startsWith("//");
+  return (
+    target !== "" &&
+    !/^[a-z][a-z0-9+.-]*:/i.test(target) &&
+    !target.startsWith("//")
+  );
 }
 
 /**
@@ -67,19 +73,28 @@ function ids(text) {
  */
 function checkFile(root, file, read) {
   const text = read(file);
-  const targets = file.endsWith(".html") ? htmlLinks(text) : markdownLinks(text);
+  const targets = file.endsWith(".html")
+    ? htmlLinks(text)
+    : markdownLinks(text);
   /** @type {{file: string, target: string, why: string}[]} */
   const out = [];
   for (const target of targets) {
     if (!local(target)) continue;
     const [where, fragment] = target.split("#");
-    const resolved = where === "" ? file : path.relative(root, path.resolve(root, path.dirname(file), where));
+    const resolved =
+      where === ""
+        ? file
+        : path.relative(root, path.resolve(root, path.dirname(file), where));
     const full = path.join(root, resolved);
     if (!fs.existsSync(full)) {
       out.push({ file, target, why: "no such file: " + resolved });
       continue;
     }
-    if (fragment && resolved.endsWith(".html") && !ids(read(resolved)).has(fragment))
+    if (
+      fragment &&
+      resolved.endsWith(".html") &&
+      !ids(read(resolved)).has(fragment)
+    )
       out.push({ file, target, why: "no id=" + fragment + " in " + resolved });
   }
   return out;
@@ -102,18 +117,29 @@ function files(root) {
 
 /** @param {string} root */
 function check(root) {
-  const read = (/** @type {string} */ file) => fs.readFileSync(path.join(root, file), "utf8");
+  const read = (/** @type {string} */ file) =>
+    fs.readFileSync(path.join(root, file), "utf8");
   return files(root).flatMap((file) => checkFile(root, file, read));
 }
 
-module.exports = { check, checkFile, files, htmlLinks, ids, local, markdownLinks };
+module.exports = {
+  check,
+  checkFile,
+  files,
+  htmlLinks,
+  ids,
+  local,
+  markdownLinks,
+};
 
 /* c8 ignore next 7 -- the CLI entry point is run by `npm run links`, not by a unit test */
 if (require.main === module) {
   const found = check(ROOT);
-  if (found.length === 0) console.log("links: every local link and fragment resolves");
+  if (found.length === 0)
+    console.log("links: every local link and fragment resolves");
   else {
-    for (const bad of found) console.error(bad.file + ": " + bad.target + ": " + bad.why);
+    for (const bad of found)
+      console.error(bad.file + ": " + bad.target + ": " + bad.why);
     process.exitCode = 1;
   }
 }

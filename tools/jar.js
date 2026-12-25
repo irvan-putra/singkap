@@ -127,7 +127,13 @@ function constantPool(b, start) {
     } else if (tag === 3) {
       pool.push(u4(b, p + 1));
       p += 5;
-    } else if (tag === 4 || tag === 9 || tag === 10 || tag === 11 || tag === 12) {
+    } else if (
+      tag === 4 ||
+      tag === 9 ||
+      tag === 10 ||
+      tag === 11 ||
+      tag === 12
+    ) {
       pool.push(null);
       p += 5;
     } else if (tag === 5 || tag === 6) {
@@ -202,7 +208,8 @@ function annotation(b, p, pool) {
  */
 function elementValue(b, p, pool) {
   const tag = String.fromCharCode(b[p]);
-  if (tag === "c") return { value: className(String(pool[u2(b, p + 1)])), next: p + 3 };
+  if (tag === "c")
+    return { value: className(String(pool[u2(b, p + 1)])), next: p + 3 };
   if (tag === "s") return { value: pool[u2(b, p + 1)], next: p + 3 };
   if (tag === "Z") return { value: pool[u2(b, p + 1)] !== 0, next: p + 3 };
   if ("BCDFIJS".includes(tag))
@@ -220,7 +227,10 @@ function elementValue(b, p, pool) {
     };
   if (tag === "@") {
     const inner = annotation(b, p + 1, pool);
-    return { value: { name: inner.name, values: inner.values }, next: inner.next };
+    return {
+      value: { name: inner.name, values: inner.values },
+      next: inner.next,
+    };
   }
   if (tag === "[") {
     const count = u2(b, p + 1);
@@ -261,7 +271,9 @@ function readClass(b) {
   if (u4(b, 0) !== 0xcafebabe) malformed("not a class file");
   const { pool, next } = constantPool(b, 8);
   const entry = pool[u2(b, next + 2)];
-  const name = String(entry && entry.classIndex ? pool[entry.classIndex] : entry);
+  const name = String(
+    entry && entry.classIndex ? pool[entry.classIndex] : entry,
+  );
   let p = next + 6;
   p += 2 * u2(b, p) + 2;
   const fields = u2(b, p);
@@ -310,7 +322,9 @@ function implementsOf(b, p, length, pool) {
     const single = typeof value === "string" ? [value] : [];
     const byName = found.values.className;
     /** @type {string[]} */
-    const targets = named.concat(single).map((/** @type {unknown} */ n) => String(n));
+    const targets = named
+      .concat(single)
+      .map((/** @type {unknown} */ n) => String(n));
     if (targets.length === 0 && typeof byName === "string" && byName)
       targets.push(byName.split("/").join("."));
     if (targets.length === 0) malformed("an @Implements names no class");

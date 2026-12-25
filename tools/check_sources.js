@@ -87,11 +87,18 @@ function check(text, exists) {
     const used = afterLink.match(USED);
     if (!used) {
       if (!NOT_USED.test(afterLink))
-        out.push({ line: at, why: 'no "Used in `file`." or "Not used in this repo." at the end' });
+        out.push({
+          line: at,
+          why: 'no "Used in `file`." or "Not used in this repo." at the end',
+        });
       return;
     }
     for (const name of used[1].matchAll(/`([^`]+)`/g))
-      if (!exists(name[1])) out.push({ line: at, why: "used in a file that is not here: " + name[1] });
+      if (!exists(name[1]))
+        out.push({
+          line: at,
+          why: "used in a file that is not here: " + name[1],
+        });
   });
   return out;
 }
@@ -107,9 +114,11 @@ module.exports = { FILE, canonical, check, checkRepo };
 /* c8 ignore next 7 -- the CLI entry point is run by `npm run sources`, not by a unit test */
 if (require.main === module) {
   const found = checkRepo(path.join(__dirname, ".."));
-  if (found.length === 0) console.log("sources: every entry has its four parts");
+  if (found.length === 0)
+    console.log("sources: every entry has its four parts");
   else {
-    for (const bad of found) console.error(FILE + ":" + bad.line + ": " + bad.why);
+    for (const bad of found)
+      console.error(FILE + ":" + bad.line + ": " + bad.why);
     process.exitCode = 1;
   }
 }

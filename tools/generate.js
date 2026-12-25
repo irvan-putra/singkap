@@ -14,7 +14,8 @@ const { catalogue } = require("./catalogue.js");
 
 const JARS = path.join("data", "jars");
 const ARTIFACT = "org.robolectric:shadows-framework";
-const MAVEN = "https://repo1.maven.org/maven2/org/robolectric/shadows-framework";
+const MAVEN =
+  "https://repo1.maven.org/maven2/org/robolectric/shadows-framework";
 
 /** The jar file name for a version. @param {string} version */
 function jarName(version) {
@@ -101,7 +102,11 @@ function picker(version, versions) {
     const label = esc(each);
     return each === version
       ? '<li><span aria-current="page">' + label + "</span></li>"
-      : '<li><a href="' + pageHref(each, versions[0]) + '">' + label + "</a></li>";
+      : '<li><a href="' +
+          pageHref(each, versions[0]) +
+          '">' +
+          label +
+          "</a></li>";
   });
   return (
     '<nav class="versions" aria-label="Robolectric version">\n' +
@@ -149,7 +154,9 @@ function page(data, versions) {
   const hidden = data.hiddenCount;
   const inSdk = data.targetCount - hidden;
   const example = data.shadows.find(
-    (shadow) => shadow.targets[0].name === "android.hardware.camera2.impl.CameraDeviceImpl",
+    (shadow) =>
+      shadow.targets[0].name ===
+      "android.hardware.camera2.impl.CameraDeviceImpl",
   );
   const exampleLine = example
     ? "<p>Tonight's example: <code>android.hardware.camera2.CameraDevice</code> is not in this " +
@@ -190,7 +197,7 @@ public call that leads there.</p>
 ${exampleLine}
 <p>The flag is a property of the annotation, not a judgement about the shadow. A shadow that
 works perfectly is still marked false if the class it stands in for is hidden.</p>
-${hiddenExample ? "<p>The list below marks every one: <span class=\"badge hidden\">no</span> is a hidden class, <span class=\"badge sdk\">yes</span> is a public one.</p>" : ""}
+${hiddenExample ? '<p>The list below marks every one: <span class="badge hidden">no</span> is a hidden class, <span class="badge sdk">yes</span> is a public one.</p>' : ""}
 <dl class="counts">
 <div><dt>Shadows</dt><dd>${count(data.shadowCount)}</dd></div>
 <div><dt>In the Android SDK</dt><dd>${count(inSdk)}</dd></div>
