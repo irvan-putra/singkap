@@ -109,6 +109,12 @@ Three rules from that set are worth naming, because they are decisions rather th
   `tools/bootstrap.js` at a pinned version with a pinned sha256. Nothing resolves to "whatever is
   installed".
 
+## Roadmap
+
+One line per open item, and the line points at the issue that carries it.
+
+- [#1 Measure what the page's script runs in a browser](https://github.com/irvan-putra/singkap/issues/1)
+
 ## Licence
 
 The generator is [AGPL-3.0](LICENSE). AGPL rather than GPL because this is served over the
