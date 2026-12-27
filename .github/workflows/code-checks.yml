@@ -58,8 +58,12 @@ jobs:
           # Each attempt resets onto origin/main and re-applies this run's point. The appender is
           # idempotent on the run id, so an attempt after a push that did land records nothing
           # twice. Exits non-zero only when every attempt was rejected.
+          # A rejected attempt means the head moved under it, not that the record is lost: wait
+          # longer after each one and give it eight attempts. Sixty-one repositories push the same
+          # file in the same few minutes; five attempts at one pace is how a record was thrown away
+          # (28 December 2026).
           attempt=1
-          while [ "${attempt}" -le 5 ]; do
+          while [ "${attempt}" -le 8 ]; do
             git fetch -q origin main
             git reset -q --hard origin/main
             python3 tools/coverage_point.py --istanbul coverage/coverage-summary.json
@@ -69,10 +73,15 @@ jobs:
             if git diff --cached --quiet; then echo "this run is already recorded"; exit 0; fi
             git commit -q -m "chore: record this run's coverage"
             if git push -q; then echo "pushed on attempt ${attempt}"; exit 0; fi
-            echo "attempt ${attempt} was rejected, retrying onto the new head"
+            echo "attempt ${attempt} was rejected, retrying onto the new head after a wait"
+            if [ "${attempt}" -lt 8 ]; then
+              wait=$((1 << attempt))
+              [ "${wait}" -gt 60 ] && wait=60
+              sleep "${wait}"
+            fi
             attempt=$((attempt + 1))
           done
-          echo "::error::the coverage record could not be pushed after 5 attempts"
+          echo "::error::the coverage record could not be pushed after 8 attempts"
           exit 1
 
   web:
