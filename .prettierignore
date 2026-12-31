@@ -6,3 +6,7 @@ _site/
 data/
 site/index.html
 site/v-*.html
+
+# The coverage record is written by tools/coverage_point.py on every recording run, not by
+# hand, so the format check leaves it alone (#7).
+coverage-history.json
