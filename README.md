@@ -139,5 +139,10 @@ ci/                 the commit identity and push guards, copied from patuh
 
 ## AI disclosure
 
+## Roadmap
+
+Nothing open. The page's script is measured in a real browser (tools/coverage.mjs), the coverage gate reads that figure, and the two tooling fixes that were open are in. The issue list is empty; the next thing worth doing gets an issue before it gets code.
+
+
 Built with AI assistance at Irvan Putra's direction; he has not reviewed everything here. See
 [AI-DECLARATION.md](AI-DECLARATION.md).
