@@ -27,7 +27,10 @@ jobs:
           CHECKS_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -eu
-          . ci/git-identity.sh
+          # The guard is installed rather than copied, and CI has the network to fetch it:
+          # the installer refuses anything that is not the guard.
+          sh ci/install-push-guard.sh
+          GIT_IDENTITY_SET=1 . "$(git rev-parse --git-dir)/hooks/pre-push"
           sh ci/local-checks.sh identity
           sh ci/local-checks.sh guards
           sh ci/local-checks.sh pins
