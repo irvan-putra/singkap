@@ -4,8 +4,6 @@ _Singkap_ is Indonesian for lifting a veil: menyingkap is to draw the curtain ba
 was underneath. This repository is the catalogue of what [Robolectric](https://robolectric.org/)
 shadows, and of whether the class behind each shadow is one an app can name.
 
-Live page: [vanipy.com/singkap](https://vanipy.com/singkap/)
-
 ## The question it answers
 
 Robolectric publishes no list of the classes it shadows. Its documentation explains shadows well,
