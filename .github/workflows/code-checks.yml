@@ -38,6 +38,7 @@ jobs:
       - name: Install dev tools
         run: npm ci
       - name: Lint, format, types, duplication, coverage
+        id: tests
         run: node tools/run_group.js js
       - name: Fetch the recorder
         # The recorder is patuh's, fetched at RATCHET_REF and never carried in this repository, so
@@ -65,7 +66,10 @@ jobs:
         # the run id, so a re-run cannot duplicate it. always(): a repository below its gate is
         # the one whose history matters most. Not on pull_request: a PR head is a merge commit
         # in a detached checkout, so there is nothing to push to.
-        if: always() && github.event_name != 'pull_request'
+        # The tests passing is a condition of recording (patuh#76): a run whose unit tests failed
+        # measures what the failure left behind, and a point from it is a figure the ratchet then
+        # holds this repository to. The gate and the floor still run whatever happened.
+        if: always() && github.event_name != 'pull_request' && steps.tests.outcome == 'success'
         run: |
           test -f coverage/coverage-summary.json || { echo "no istanbul summary found, so nothing was recorded"; exit 1; }
           COVERAGE_ROOT="$PWD" python3 "$RUNNER_TEMP/coverage_point.py" --istanbul coverage/coverage-summary.json --source-path site
